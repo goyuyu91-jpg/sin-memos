@@ -2,21 +2,30 @@ import { useDirection } from "@base-ui/react/direction-provider";
 import {
   ArchiveIcon,
   ArrowRightIcon,
+  BarChart3Icon,
   BellIcon,
   CalendarDaysIcon,
+  CalendarRangeIcon,
+  ClipboardListIcon,
+  CommandIcon,
+  DumbbellIcon,
   FileAudioIcon,
   FileTextIcon,
   ImageIcon,
+  LandmarkIcon,
   LibraryIcon,
   ListIcon,
   type LucideIcon,
   MapIcon,
   MenuIcon,
   PaperclipIcon,
+  RepeatIcon,
   SearchIcon,
+  SparklesIcon,
   SquarePenIcon,
   Trash2Icon,
   UserRoundIcon,
+  WalletIcon,
 } from "lucide-react";
 import { useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -41,6 +50,7 @@ import { useNotifications } from "@/hooks/useUserQueries";
 import { combineCELFilters } from "@/lib/cel-filter";
 import { cn } from "@/lib/utils";
 import { collectionNavigationPath, ROUTES } from "@/router/routes";
+import { SIN_COMMAND_PALETTE_EVENT } from "@/sinCommandPalette";
 import { User_Role, UserNotification_Status } from "@/types/proto/api/user_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import CommonSidebarContent from "./CommonSidebarContent";
@@ -384,7 +394,8 @@ const GlobalNavigation = () => {
 const AppSidebar = ({ className }: { className?: string }) => {
   const t = useTranslate();
   const currentUser = useCurrentUser();
-  const { setMobileOpen } = useAppSidebar();
+  const location = useLocation();
+  const { setMobileOpen, closeMobileThen } = useAppSidebar();
   const { canOpen: canCompose, openEditor } = useGlobalMemoEditor();
   return (
     <aside className={cn("flex h-full w-full select-none flex-col bg-sidebar text-sidebar-foreground", className)}>
@@ -393,6 +404,48 @@ const AppSidebar = ({ className }: { className?: string }) => {
         {canCompose && <NewMemoAction onClick={openEditor} />}
       </div>
       <GlobalNavigation />
+      {currentUser && (
+        <nav className="sin-sidebar-nav" aria-label="Sin 页面">
+          {[
+            { path: ROUTES.SIN_TODAY, label: "今日", icon: SparklesIcon },
+            { path: ROUTES.SIN_WEEK, label: "本周", icon: CalendarDaysIcon },
+            { path: ROUTES.SIN_FITNESS_DAY, label: "健身", icon: DumbbellIcon },
+            { path: ROUTES.SIN_ACCOUNTING, label: "记账", icon: WalletIcon },
+            { path: ROUTES.SIN_ASSETS, label: "资产", icon: LandmarkIcon },
+            { path: ROUTES.SIN_HABITS, label: "习惯", icon: RepeatIcon },
+            { path: ROUTES.SIN_REVIEW, label: "复盘", icon: ClipboardListIcon },
+            { path: ROUTES.SIN_BOARD, label: "月展", icon: CalendarRangeIcon },
+            { path: ROUTES.SIN_YEAR, label: "年览", icon: BarChart3Icon },
+            { path: ROUTES.SIN_SEARCH, label: "搜索", icon: SearchIcon },
+            { path: ROUTES.SIN_WEEK_REVIEW, label: "周复盘", icon: CalendarRangeIcon },
+            { path: ROUTES.HOME, label: "记录", icon: LibraryIcon },
+          ].map(({ path, label, icon: Icon }) => (
+            <Link
+              key={path}
+              to={path}
+              onClick={() => setMobileOpen(false)}
+              aria-current={location.pathname === path ? "page" : undefined}
+              className="sin-sidebar-link"
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          ))}
+          <button
+            type="button"
+            className="sin-sidebar-link"
+            aria-label="打开 Sin 命令面板"
+            onClick={() =>
+              closeMobileThen(() => {
+                window.dispatchEvent(new CustomEvent(SIN_COMMAND_PALETTE_EVENT, { detail: { view: "commands" } }));
+              })
+            }
+          >
+            <CommandIcon className="size-4" aria-hidden="true" />
+            <span>命令</span>
+          </button>
+        </nav>
+      )}
       <div className="mx-3 mt-2 border-t border-border/70" />
       <div className={cn("min-h-0 flex-1 overflow-y-auto overflow-x-hidden pt-2 pb-3 [scrollbar-width:thin]", SIDEBAR_RAIL_CLASSES)}>
         <RouteSidebarContent />

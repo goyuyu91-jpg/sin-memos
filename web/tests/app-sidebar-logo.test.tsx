@@ -227,7 +227,7 @@ describe("App sidebar logo", () => {
       </MemoryRouter>,
     );
 
-    const switcher = screen.getByRole("button", { name: "space.switch: common.memos" });
+    const switcher = screen.getByRole("button", { name: "space.switch: Sin" });
     const header = switcher.closest("[data-sidebar-header]");
     const compose = screen.getByRole("button", { name: "editor.new-memo" });
     const primaryNavigation = screen.getByRole("navigation", { name: "Primary" });
@@ -298,7 +298,7 @@ describe("App sidebar logo", () => {
       </MemoryRouter>,
     );
 
-    const brand = screen.getByRole("button", { name: "space.switch: common.memos" });
+    const brand = screen.getByRole("button", { name: "space.switch: Sin" });
     expect(brand).toHaveClass("h-9", "gap-2", "px-2");
     expect(within(brand).getByText("Memos logo")).toHaveAttribute("data-logo-size", "header");
   });
@@ -341,7 +341,7 @@ describe("App sidebar logo", () => {
       </MemoryRouter>,
     );
     expect(screen.queryByRole("contentinfo")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "space.switch: common.memos" }));
+    fireEvent.click(screen.getByRole("button", { name: "space.switch: Sin" }));
     expect(screen.getByRole("button", { name: "User menu" })).toBeInTheDocument();
   });
 
@@ -387,7 +387,7 @@ describe("App sidebar logo", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("button", { name: "space.switch: common.memos" })).toHaveTextContent("Memos logo");
+    expect(screen.getByRole("button", { name: "space.switch: Sin" })).toHaveTextContent("Memos logo");
     const primaryNavigation = screen.getByRole("navigation", { name: "Primary" });
     expect(primaryNavigation).toHaveClass("h-7", "items-center", "gap-1", "px-3");
     expect(primaryNavigation).not.toHaveClass("flex-col");
@@ -462,7 +462,7 @@ describe("App sidebar logo", () => {
     expect(screen.queryByRole("region", { name: "common.statistics" })).not.toBeInTheDocument();
     expect(screen.queryByText("common.views")).not.toBeInTheDocument();
     expect(screen.queryByText("Tags")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "space.switch: common.memos" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "space.switch: Sin" })).toBeInTheDocument();
     const navigation = within(screen.getByRole("navigation", { name: "Primary" }));
     expectDefaultNavPill(navigation.getByRole("link", { name: "common.timeline" }), "common.timeline");
     const attachments = navigation.getByRole("link", { name: "common.attachments" });
@@ -669,7 +669,7 @@ describe("App sidebar logo", () => {
     );
 
     expect(screen.getByRole("button", { name: "Open navigation" })).toHaveAttribute("data-mobile-navigation-trigger");
-    const mobileBrand = screen.getByRole("button", { name: "space.switch: common.memos" });
+    const mobileBrand = screen.getByRole("button", { name: "space.switch: Sin" });
     expect(mobileBrand).toHaveClass("h-9", "gap-1.5", "px-1");
     expect(screen.queryByRole("button", { name: "common.search" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "editor.new-memo" })).not.toBeInTheDocument();

@@ -41,8 +41,9 @@ const maxGeneralRequestBytes = 16 << 20
 // the large cap; the size of that content is checked again by the handler
 // against the user's upload limits.
 var inlineContentProcedures = map[string]struct{}{
-	"/memos.api.AttachmentService/CreateAttachment": {},
-	"/memos.api.AIService/Transcribe":               {},
+	"/memos.api.AttachmentService/CreateAttachment":   {},
+	"/memos.api.AIService/Transcribe":                 {},
+	"/memos.api.SinPreferenceService/CreateSinBackup": {},
 }
 
 // requestBodyLimit returns the request body cap for a procedure. Chunked
@@ -63,6 +64,13 @@ type APIService struct {
 	apipb.UnimplementedUserServiceServer
 	apipb.UnimplementedMemoServiceServer
 	apipb.UnimplementedSpaceServiceServer
+	apipb.UnimplementedFitnessServiceServer
+	apipb.UnimplementedScheduleServiceServer
+	apipb.UnimplementedAccountingServiceServer
+	apipb.UnimplementedAssetServiceServer
+	apipb.UnimplementedHabitServiceServer
+	apipb.UnimplementedBodyServiceServer
+	apipb.UnimplementedSinPreferenceServiceServer
 	apipb.UnimplementedAttachmentServiceServer
 	apipb.UnimplementedAIServiceServer
 	apipb.UnimplementedIdentityProviderServiceServer
@@ -205,6 +213,27 @@ func (s *APIService) NewHandler(ctx context.Context) (http.Handler, error) {
 		return nil, err
 	}
 	if err := apipb.RegisterSpaceServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterFitnessServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterScheduleServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterAccountingServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterAssetServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterHabitServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterBodyServiceHandlerServer(ctx, gwMux, s); err != nil {
+		return nil, err
+	}
+	if err := apipb.RegisterSinPreferenceServiceHandlerServer(ctx, gwMux, s); err != nil {
 		return nil, err
 	}
 	if err := apipb.RegisterAttachmentServiceHandlerServer(ctx, gwMux, s); err != nil {

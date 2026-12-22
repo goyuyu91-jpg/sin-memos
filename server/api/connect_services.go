@@ -15,6 +15,82 @@ import (
 
 // InstanceService
 
+// FitnessService
+
+func (s *ConnectServiceHandler) ListFitnessGroups(ctx context.Context, req *connect.Request[apipb.ListFitnessGroupsRequest]) (*connect.Response[apipb.ListFitnessGroupsResponse], error) {
+	resp, err := s.APIService.ListFitnessGroups(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateFitnessGroup(ctx context.Context, req *connect.Request[apipb.CreateFitnessGroupRequest]) (*connect.Response[apipb.FitnessGroup], error) {
+	resp, err := s.APIService.CreateFitnessGroup(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateFitnessGroup(ctx context.Context, req *connect.Request[apipb.UpdateFitnessGroupRequest]) (*connect.Response[apipb.FitnessGroup], error) {
+	resp, err := s.APIService.UpdateFitnessGroup(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateFitnessExercise(ctx context.Context, req *connect.Request[apipb.CreateFitnessExerciseRequest]) (*connect.Response[apipb.FitnessExercise], error) {
+	resp, err := s.APIService.CreateFitnessExercise(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateFitnessExercise(ctx context.Context, req *connect.Request[apipb.UpdateFitnessExerciseRequest]) (*connect.Response[apipb.FitnessExercise], error) {
+	resp, err := s.APIService.UpdateFitnessExercise(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListFitnessWorkouts(ctx context.Context, req *connect.Request[apipb.ListFitnessWorkoutsRequest]) (*connect.Response[apipb.ListFitnessWorkoutsResponse], error) {
+	resp, err := s.APIService.ListFitnessWorkouts(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateFitnessWorkout(ctx context.Context, req *connect.Request[apipb.CreateFitnessWorkoutRequest]) (*connect.Response[apipb.FitnessWorkout], error) {
+	resp, err := s.APIService.CreateFitnessWorkout(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateFitnessWorkout(ctx context.Context, req *connect.Request[apipb.UpdateFitnessWorkoutRequest]) (*connect.Response[apipb.FitnessWorkout], error) {
+	resp, err := s.APIService.UpdateFitnessWorkout(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteFitnessWorkout(ctx context.Context, req *connect.Request[apipb.DeleteFitnessWorkoutRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteFitnessWorkout(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// InstanceService
+
 func (s *ConnectServiceHandler) GetInstanceProfile(ctx context.Context, req *connect.Request[apipb.GetInstanceProfileRequest]) (*connect.Response[apipb.InstanceProfile], error) {
 	resp, err := s.APIService.GetInstanceProfile(ctx, req.Msg)
 	if err != nil {
@@ -766,6 +842,364 @@ func (s *ConnectServiceHandler) UpdateIdentityProvider(ctx context.Context, req 
 
 func (s *ConnectServiceHandler) DeleteIdentityProvider(ctx context.Context, req *connect.Request[apipb.DeleteIdentityProviderRequest]) (*connect.Response[emptypb.Empty], error) {
 	resp, err := s.APIService.DeleteIdentityProvider(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// ScheduleService
+
+func (s *ConnectServiceHandler) ListScheduleTodos(ctx context.Context, req *connect.Request[apipb.ListScheduleTodosRequest]) (*connect.Response[apipb.ListScheduleTodosResponse], error) {
+	resp, err := s.APIService.ListScheduleTodos(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateScheduleTodo(ctx context.Context, req *connect.Request[apipb.CreateScheduleTodoRequest]) (*connect.Response[apipb.ScheduleTodo], error) {
+	resp, err := s.APIService.CreateScheduleTodo(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateScheduleTodo(ctx context.Context, req *connect.Request[apipb.UpdateScheduleTodoRequest]) (*connect.Response[apipb.ScheduleTodo], error) {
+	resp, err := s.APIService.UpdateScheduleTodo(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteScheduleTodo(ctx context.Context, req *connect.Request[apipb.DeleteScheduleTodoRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteScheduleTodo(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListScheduleEvents(ctx context.Context, req *connect.Request[apipb.ListScheduleEventsRequest]) (*connect.Response[apipb.ListScheduleEventsResponse], error) {
+	resp, err := s.APIService.ListScheduleEvents(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateScheduleEvent(ctx context.Context, req *connect.Request[apipb.CreateScheduleEventRequest]) (*connect.Response[apipb.ScheduleEvent], error) {
+	resp, err := s.APIService.CreateScheduleEvent(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateScheduleEvent(ctx context.Context, req *connect.Request[apipb.UpdateScheduleEventRequest]) (*connect.Response[apipb.ScheduleEvent], error) {
+	resp, err := s.APIService.UpdateScheduleEvent(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteScheduleEvent(ctx context.Context, req *connect.Request[apipb.DeleteScheduleEventRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteScheduleEvent(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// AccountingService
+
+func (s *ConnectServiceHandler) ListAccountingCategories(ctx context.Context, req *connect.Request[apipb.ListAccountingCategoriesRequest]) (*connect.Response[apipb.ListAccountingCategoriesResponse], error) {
+	resp, err := s.APIService.ListAccountingCategories(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateAccountingCategory(ctx context.Context, req *connect.Request[apipb.CreateAccountingCategoryRequest]) (*connect.Response[apipb.AccountingCategory], error) {
+	resp, err := s.APIService.CreateAccountingCategory(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateAccountingCategory(ctx context.Context, req *connect.Request[apipb.UpdateAccountingCategoryRequest]) (*connect.Response[apipb.AccountingCategory], error) {
+	resp, err := s.APIService.UpdateAccountingCategory(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListAccountingEntries(ctx context.Context, req *connect.Request[apipb.ListAccountingEntriesRequest]) (*connect.Response[apipb.ListAccountingEntriesResponse], error) {
+	resp, err := s.APIService.ListAccountingEntries(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateAccountingEntry(ctx context.Context, req *connect.Request[apipb.CreateAccountingEntryRequest]) (*connect.Response[apipb.AccountingEntry], error) {
+	resp, err := s.APIService.CreateAccountingEntry(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateAccountingEntry(ctx context.Context, req *connect.Request[apipb.UpdateAccountingEntryRequest]) (*connect.Response[apipb.AccountingEntry], error) {
+	resp, err := s.APIService.UpdateAccountingEntry(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteAccountingEntry(ctx context.Context, req *connect.Request[apipb.DeleteAccountingEntryRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteAccountingEntry(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// AssetService
+
+func (s *ConnectServiceHandler) ListAssetAccounts(ctx context.Context, req *connect.Request[apipb.ListAssetAccountsRequest]) (*connect.Response[apipb.ListAssetAccountsResponse], error) {
+	resp, err := s.APIService.ListAssetAccounts(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateAssetAccount(ctx context.Context, req *connect.Request[apipb.CreateAssetAccountRequest]) (*connect.Response[apipb.AssetAccount], error) {
+	resp, err := s.APIService.CreateAssetAccount(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateAssetAccount(ctx context.Context, req *connect.Request[apipb.UpdateAssetAccountRequest]) (*connect.Response[apipb.AssetAccount], error) {
+	resp, err := s.APIService.UpdateAssetAccount(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteAssetAccount(ctx context.Context, req *connect.Request[apipb.DeleteAssetAccountRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteAssetAccount(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListAssetSnapshots(ctx context.Context, req *connect.Request[apipb.ListAssetSnapshotsRequest]) (*connect.Response[apipb.ListAssetSnapshotsResponse], error) {
+	resp, err := s.APIService.ListAssetSnapshots(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpsertAssetSnapshot(ctx context.Context, req *connect.Request[apipb.UpsertAssetSnapshotRequest]) (*connect.Response[apipb.AssetSnapshot], error) {
+	resp, err := s.APIService.UpsertAssetSnapshot(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteAssetSnapshot(ctx context.Context, req *connect.Request[apipb.DeleteAssetSnapshotRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteAssetSnapshot(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// HabitService
+
+func (s *ConnectServiceHandler) ListHabits(ctx context.Context, req *connect.Request[apipb.ListHabitsRequest]) (*connect.Response[apipb.ListHabitsResponse], error) {
+	resp, err := s.APIService.ListHabits(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateHabit(ctx context.Context, req *connect.Request[apipb.CreateHabitRequest]) (*connect.Response[apipb.Habit], error) {
+	resp, err := s.APIService.CreateHabit(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateHabit(ctx context.Context, req *connect.Request[apipb.UpdateHabitRequest]) (*connect.Response[apipb.Habit], error) {
+	resp, err := s.APIService.UpdateHabit(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteHabit(ctx context.Context, req *connect.Request[apipb.DeleteHabitRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteHabit(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ToggleHabitLog(ctx context.Context, req *connect.Request[apipb.ToggleHabitLogRequest]) (*connect.Response[apipb.HabitLog], error) {
+	resp, err := s.APIService.ToggleHabitLog(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListHabitLogs(ctx context.Context, req *connect.Request[apipb.ListHabitLogsRequest]) (*connect.Response[apipb.ListHabitLogsResponse], error) {
+	resp, err := s.APIService.ListHabitLogs(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// BodyService
+
+func (s *ConnectServiceHandler) ListBodyMetrics(ctx context.Context, req *connect.Request[apipb.ListBodyMetricsRequest]) (*connect.Response[apipb.ListBodyMetricsResponse], error) {
+	resp, err := s.APIService.ListBodyMetrics(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpsertBodyMetric(ctx context.Context, req *connect.Request[apipb.UpsertBodyMetricRequest]) (*connect.Response[apipb.BodyMetric], error) {
+	resp, err := s.APIService.UpsertBodyMetric(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteBodyMetric(ctx context.Context, req *connect.Request[apipb.DeleteBodyMetricRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteBodyMetric(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// SinPreferenceService
+
+func (s *ConnectServiceHandler) ListSinPreferences(ctx context.Context, req *connect.Request[apipb.ListSinPreferencesRequest]) (*connect.Response[apipb.ListSinPreferencesResponse], error) {
+	resp, err := s.APIService.ListSinPreferences(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpsertSinPreference(ctx context.Context, req *connect.Request[apipb.UpsertSinPreferenceRequest]) (*connect.Response[apipb.SinPreference], error) {
+	resp, err := s.APIService.UpsertSinPreference(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteSinPreference(ctx context.Context, req *connect.Request[apipb.DeleteSinPreferenceRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteSinPreference(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateSinBackup(ctx context.Context, req *connect.Request[apipb.CreateSinBackupRequest]) (*connect.Response[apipb.SinBackup], error) {
+	resp, err := s.APIService.CreateSinBackup(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ListSinBackups(ctx context.Context, req *connect.Request[apipb.ListSinBackupsRequest]) (*connect.Response[apipb.ListSinBackupsResponse], error) {
+	resp, err := s.APIService.ListSinBackups(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) GetSinBackup(ctx context.Context, req *connect.Request[apipb.GetSinBackupRequest]) (*connect.Response[apipb.GetSinBackupResponse], error) {
+	resp, err := s.APIService.GetSinBackup(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ExportSinAttachmentBackup(ctx context.Context, req *connect.Request[apipb.ExportSinAttachmentBackupRequest]) (*connect.Response[apipb.ExportSinAttachmentBackupResponse], error) {
+	resp, err := s.APIService.ExportSinAttachmentBackup(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) ExportSinFullBackup(ctx context.Context, req *connect.Request[apipb.ExportSinFullBackupRequest]) (*connect.Response[apipb.ExportSinFullBackupResponse], error) {
+	resp, err := s.APIService.ExportSinFullBackup(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+// FitnessService meals
+
+func (s *ConnectServiceHandler) ListFitnessMeals(ctx context.Context, req *connect.Request[apipb.ListFitnessMealsRequest]) (*connect.Response[apipb.ListFitnessMealsResponse], error) {
+	resp, err := s.APIService.ListFitnessMeals(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) CreateFitnessMeal(ctx context.Context, req *connect.Request[apipb.CreateFitnessMealRequest]) (*connect.Response[apipb.FitnessMeal], error) {
+	resp, err := s.APIService.CreateFitnessMeal(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) UpdateFitnessMeal(ctx context.Context, req *connect.Request[apipb.UpdateFitnessMealRequest]) (*connect.Response[apipb.FitnessMeal], error) {
+	resp, err := s.APIService.UpdateFitnessMeal(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
+func (s *ConnectServiceHandler) DeleteFitnessMeal(ctx context.Context, req *connect.Request[apipb.DeleteFitnessMealRequest]) (*connect.Response[emptypb.Empty], error) {
+	resp, err := s.APIService.DeleteFitnessMeal(ctx, req.Msg)
 	if err != nil {
 		return nil, convertGRPCError(err)
 	}

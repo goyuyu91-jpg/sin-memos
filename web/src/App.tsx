@@ -52,7 +52,7 @@ const App = () => {
   // Dynamic update metadata with customized profile
   useEffect(() => {
     const customProfile = instanceGeneralSetting.customProfile;
-    document.title = customProfile?.title || "Memos";
+    document.title = customProfile?.title || "Sin";
     const link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
     if (!link) return;
 

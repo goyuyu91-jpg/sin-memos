@@ -1428,6 +1428,1282 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/Status'
+    /api/sin/accounting/categories:
+        get:
+            tags:
+                - AccountingService
+            operationId: AccountingService_ListAccountingCategories
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListAccountingCategoriesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - AccountingService
+            operationId: AccountingService_CreateAccountingCategory
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateAccountingCategoryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AccountingCategory'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/accounting/categories/{id}:
+        patch:
+            tags:
+                - AccountingService
+            operationId: AccountingService_UpdateAccountingCategory
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateAccountingCategoryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AccountingCategory'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/accounting/entries:
+        get:
+            tags:
+                - AccountingService
+            operationId: AccountingService_ListAccountingEntries
+            parameters:
+                - name: day
+                  in: query
+                  description: Exact day lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+                  schema:
+                    type: string
+                - name: startDay
+                  in: query
+                  description: Inclusive range lookup. When both are set the day field is ignored.
+                  schema:
+                    type: string
+                - name: endDay
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListAccountingEntriesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - AccountingService
+            operationId: AccountingService_CreateAccountingEntry
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateAccountingEntryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AccountingEntry'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/accounting/entries/{id}:
+        delete:
+            tags:
+                - AccountingService
+            operationId: AccountingService_DeleteAccountingEntry
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - AccountingService
+            operationId: AccountingService_UpdateAccountingEntry
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateAccountingEntryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AccountingEntry'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/assets/accounts:
+        get:
+            tags:
+                - AssetService
+            operationId: AssetService_ListAssetAccounts
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListAssetAccountsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - AssetService
+            operationId: AssetService_CreateAssetAccount
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateAssetAccountRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AssetAccount'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/assets/accounts/{id}:
+        delete:
+            tags:
+                - AssetService
+            operationId: AssetService_DeleteAssetAccount
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - AssetService
+            operationId: AssetService_UpdateAssetAccount
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateAssetAccountRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AssetAccount'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/assets/snapshots:
+        get:
+            tags:
+                - AssetService
+            operationId: AssetService_ListAssetSnapshots
+            parameters:
+                - name: accountId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListAssetSnapshotsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - AssetService
+            operationId: AssetService_UpsertAssetSnapshot
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpsertAssetSnapshotRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AssetSnapshot'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/assets/snapshots/{id}:
+        delete:
+            tags:
+                - AssetService
+            operationId: AssetService_DeleteAssetSnapshot
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/attachment-backup:
+        get:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_ExportSinAttachmentBackup
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ExportSinAttachmentBackupResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/backups:
+        get:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_ListSinBackups
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListSinBackupsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_CreateSinBackup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateSinBackupRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SinBackup'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/backups/{name}:
+        get:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_GetSinBackup
+            parameters:
+                - name: name
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetSinBackupResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/body/metrics:
+        get:
+            tags:
+                - BodyService
+            operationId: BodyService_ListBodyMetrics
+            parameters:
+                - name: startDay
+                  in: query
+                  schema:
+                    type: string
+                - name: endDay
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListBodyMetricsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - BodyService
+            operationId: BodyService_UpsertBodyMetric
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpsertBodyMetricRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BodyMetric'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/body/metrics/{id}:
+        delete:
+            tags:
+                - BodyService
+            operationId: BodyService_DeleteBodyMetric
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/exercises:
+        post:
+            tags:
+                - FitnessService
+            operationId: FitnessService_CreateFitnessExercise
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateFitnessExerciseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessExercise'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/exercises/{id}:
+        patch:
+            tags:
+                - FitnessService
+            operationId: FitnessService_UpdateFitnessExercise
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateFitnessExerciseRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessExercise'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/groups:
+        get:
+            tags:
+                - FitnessService
+            operationId: FitnessService_ListFitnessGroups
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListFitnessGroupsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - FitnessService
+            operationId: FitnessService_CreateFitnessGroup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateFitnessGroupRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessGroup'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/groups/{id}:
+        patch:
+            tags:
+                - FitnessService
+            operationId: FitnessService_UpdateFitnessGroup
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateFitnessGroupRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessGroup'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/meals:
+        get:
+            tags:
+                - FitnessService
+            operationId: FitnessService_ListFitnessMeals
+            parameters:
+                - name: date
+                  in: query
+                  description: Exact date lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+                  schema:
+                    type: string
+                - name: startDate
+                  in: query
+                  description: Inclusive range lookup. When both are set the date field is ignored.
+                  schema:
+                    type: string
+                - name: endDate
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListFitnessMealsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - FitnessService
+            operationId: FitnessService_CreateFitnessMeal
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateFitnessMealRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessMeal'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/meals/{id}:
+        delete:
+            tags:
+                - FitnessService
+            operationId: FitnessService_DeleteFitnessMeal
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - FitnessService
+            operationId: FitnessService_UpdateFitnessMeal
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateFitnessMealRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessMeal'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/workouts:
+        get:
+            tags:
+                - FitnessService
+            operationId: FitnessService_ListFitnessWorkouts
+            parameters:
+                - name: date
+                  in: query
+                  description: Exact date lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+                  schema:
+                    type: string
+                - name: startDate
+                  in: query
+                  description: Inclusive range lookup. When both are set the date field is ignored.
+                  schema:
+                    type: string
+                - name: endDate
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListFitnessWorkoutsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - FitnessService
+            operationId: FitnessService_CreateFitnessWorkout
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateFitnessWorkoutRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessWorkout'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/fitness/workouts/{id}:
+        delete:
+            tags:
+                - FitnessService
+            operationId: FitnessService_DeleteFitnessWorkout
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - FitnessService
+            operationId: FitnessService_UpdateFitnessWorkout
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateFitnessWorkoutRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FitnessWorkout'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/full-backup:
+        post:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_ExportSinFullBackup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ExportSinFullBackupRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ExportSinFullBackupResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/habits:
+        get:
+            tags:
+                - HabitService
+            operationId: HabitService_ListHabits
+            parameters:
+                - name: day
+                  in: query
+                  description: YYYY-MM-DD used for done_today/streak calculations.
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListHabitsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - HabitService
+            operationId: HabitService_CreateHabit
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateHabitRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Habit'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/habits/logs:
+        get:
+            tags:
+                - HabitService
+            operationId: HabitService_ListHabitLogs
+            parameters:
+                - name: habitId
+                  in: query
+                  schema:
+                    type: string
+                - name: startDay
+                  in: query
+                  schema:
+                    type: string
+                - name: endDay
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListHabitLogsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/habits/logs/toggle:
+        post:
+            tags:
+                - HabitService
+            operationId: HabitService_ToggleHabitLog
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ToggleHabitLogRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/HabitLog'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/habits/{id}:
+        delete:
+            tags:
+                - HabitService
+            operationId: HabitService_DeleteHabit
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - HabitService
+            operationId: HabitService_UpdateHabit
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateHabitRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Habit'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/preferences:
+        get:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_ListSinPreferences
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListSinPreferencesResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        put:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_UpsertSinPreference
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpsertSinPreferenceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SinPreference'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/preferences/{key}:
+        delete:
+            tags:
+                - SinPreferenceService
+            operationId: SinPreferenceService_DeleteSinPreference
+            parameters:
+                - name: key
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/schedule/events:
+        get:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_ListScheduleEvents
+            parameters:
+                - name: day
+                  in: query
+                  description: Exact day lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+                  schema:
+                    type: string
+                - name: startDay
+                  in: query
+                  description: Inclusive range lookup. When both are set the day field is ignored.
+                  schema:
+                    type: string
+                - name: endDay
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListScheduleEventsResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_CreateScheduleEvent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateScheduleEventRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScheduleEvent'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/schedule/events/{id}:
+        delete:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_DeleteScheduleEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_UpdateScheduleEvent
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateScheduleEventRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScheduleEvent'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/schedule/todos:
+        get:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_ListScheduleTodos
+            parameters:
+                - name: day
+                  in: query
+                  description: Exact day lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+                  schema:
+                    type: string
+                - name: startDay
+                  in: query
+                  description: Inclusive range lookup. When both are set the day field is ignored.
+                  schema:
+                    type: string
+                - name: endDay
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListScheduleTodosResponse'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_CreateScheduleTodo
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateScheduleTodoRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScheduleTodo'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/sin/schedule/todos/{id}:
+        delete:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_DeleteScheduleTodo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        patch:
+            tags:
+                - ScheduleService
+            operationId: ScheduleService_UpdateScheduleTodo
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateScheduleTodoRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScheduleTodo'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
     /api/spaces:
         get:
             tags:
@@ -3209,6 +4485,78 @@ components:
                         Required. The resource name of the invitation.
                          Format: spaces/{space}/invitations/{invitation}
             description: Request message for SpaceService.AcceptSpaceInvitation.
+        AccountingCategory:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                direction:
+                    type: string
+            description: AccountingCategory groups entries. Direction is "in" for income or "out" for expense.
+        AccountingEntry:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                    description: YYYY-MM-DD.
+                direction:
+                    type: string
+                    description: '"in" for income or "out" for expense.'
+                amountCents:
+                    type: string
+                    description: Positive amount in cents (1/100 of the base currency unit).
+                categoryId:
+                    type: string
+                categoryTitle:
+                    type: string
+                accountTitle:
+                    type: string
+                    description: Free-form account name, e.g. 现金 or 招行储蓄卡.
+                notes:
+                    type: string
+            description: |-
+                AccountingEntry stores money as integer cents to avoid floating point errors.
+                 The category title is snapshotted so renames never rewrite history.
+        AssetAccount:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                kind:
+                    type: string
+                notes:
+                    type: string
+                latestAmountCents:
+                    type: string
+                    description: |-
+                        Latest valuation in integer cents; unset when no snapshot exists.
+                         Negative values represent liabilities such as loans.
+                latestDate:
+                    type: string
+            description: |-
+                AssetAccount is a named bucket of wealth, e.g. 招行储蓄卡 or 股票账户.
+                 Kind is one of cash, bank, invest, property, other.
+        AssetSnapshot:
+            type: object
+            properties:
+                id:
+                    type: string
+                accountId:
+                    type: string
+                date:
+                    type: string
+                    description: YYYY-MM-DD.
+                amountCents:
+                    type: string
+            description: |-
+                AssetSnapshot is a point-in-time valuation. One snapshot per account per day;
+                 recording again on the same day overwrites the value.
         Attachment:
             required:
                 - filename
@@ -3345,6 +4693,33 @@ components:
                         $ref: '#/components/schemas/User'
                     description: The active users that match the requested names.
             description: Response message for UserService.BatchGetUsers.
+        BodyMetric:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                    description: YYYY-MM-DD.
+                weightGrams:
+                    type: integer
+                    description: Weight in grams, e.g. 70500 = 70.5 kg.
+                    format: int32
+                bodyFatX10:
+                    type: integer
+                    description: Body fat in tenths of a percent, e.g. 185 = 18.5%.
+                    format: int32
+                sleepMinutes:
+                    type: integer
+                    format: int32
+                steps:
+                    type: integer
+                    format: int32
+                notes:
+                    type: string
+            description: |-
+                BodyMetric is one day's measurement. Fields left unset are not recorded.
+                 Recording again on the same date overwrites the previous entry.
         Color:
             type: object
             properties:
@@ -3547,6 +4922,81 @@ components:
                         type: string
                     description: The managed field paths the configuration does not write after creation, so the API accepts edits to them.
             description: ManagedResource is one resource the configuration manages.
+        CreateAccountingCategoryRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                direction:
+                    type: string
+        CreateAccountingEntryRequest:
+            type: object
+            properties:
+                date:
+                    type: string
+                direction:
+                    type: string
+                amountCents:
+                    type: string
+                categoryId:
+                    type: string
+                accountTitle:
+                    type: string
+                notes:
+                    type: string
+        CreateAssetAccountRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                kind:
+                    type: string
+                notes:
+                    type: string
+        CreateFitnessExerciseRequest:
+            type: object
+            properties:
+                groupId:
+                    type: string
+                title:
+                    type: string
+        CreateFitnessGroupRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+        CreateFitnessMealRequest:
+            type: object
+            properties:
+                date:
+                    type: string
+                mealType:
+                    type: string
+                title:
+                    type: string
+                kcal:
+                    type: integer
+                    format: int32
+                notes:
+                    type: string
+        CreateFitnessWorkoutRequest:
+            type: object
+            properties:
+                date:
+                    type: string
+                exerciseId:
+                    type: string
+                sets:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessWorkoutSet'
+        CreateHabitRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                notes:
+                    type: string
         CreateLinkedIdentityRequest:
             required:
                 - parent
@@ -3606,6 +5056,42 @@ components:
                     type: string
                     description: The token value. This is the only time it is returned.
             description: Response message for UserService.CreatePersonalAccessToken.
+        CreateScheduleEventRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                notes:
+                    type: string
+                day:
+                    type: string
+                startTime:
+                    type: string
+                endTime:
+                    type: string
+        CreateScheduleTodoRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                notes:
+                    type: string
+                day:
+                    type: string
+                startTime:
+                    type: string
+                endTime:
+                    type: string
+                priority:
+                    type: integer
+                    format: int32
+        CreateSinBackupRequest:
+            type: object
+            properties:
+                content:
+                    type: string
+                automatic:
+                    type: boolean
         DeclineSpaceInvitationRequest:
             required:
                 - name
@@ -3617,6 +5103,46 @@ components:
                         Required. The resource name of the invitation.
                          Format: spaces/{space}/invitations/{invitation}
             description: Request message for SpaceService.DeclineSpaceInvitation.
+        ExportSinAttachmentBackupResponse:
+            type: object
+            properties:
+                filename:
+                    type: string
+                content:
+                    type: string
+                    format: bytes
+                fileCount:
+                    type: integer
+                    format: int32
+                totalBytes:
+                    type: string
+                skippedCount:
+                    type: integer
+                    format: int32
+        ExportSinFullBackupRequest:
+            type: object
+            properties:
+                content:
+                    type: string
+                    description: Complete sin-backup JSON payload built by the client.
+        ExportSinFullBackupResponse:
+            type: object
+            properties:
+                filename:
+                    type: string
+                content:
+                    type: string
+                    format: bytes
+                dataBytes:
+                    type: string
+                fileCount:
+                    type: integer
+                    format: int32
+                totalBytes:
+                    type: string
+                skippedCount:
+                    type: integer
+                    format: int32
         FieldMapping:
             type: object
             properties:
@@ -3635,6 +5161,76 @@ components:
             description: |-
                 FieldMapping maps user info claims of an OAuth2 identity provider to user fields.
                  Each field holds the name of a claim.
+        FitnessExercise:
+            type: object
+            properties:
+                id:
+                    type: string
+                groupId:
+                    type: string
+                title:
+                    type: string
+        FitnessGroup:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                exercises:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessExercise'
+        FitnessMeal:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                    description: YYYY-MM-DD.
+                mealType:
+                    type: string
+                title:
+                    type: string
+                    description: Food name(s), e.g. 鸡胸肉沙拉.
+                kcal:
+                    type: integer
+                    description: Optional estimated energy in kcal.
+                    format: int32
+                notes:
+                    type: string
+            description: 'FitnessMeal is one logged meal on a day. Meal types: breakfast, lunch, dinner, snack.'
+        FitnessWorkout:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                exerciseId:
+                    type: string
+                groupTitle:
+                    type: string
+                exerciseTitle:
+                    type: string
+                sets:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessWorkoutSet'
+            description: FitnessWorkout stores the exercise and group names as they were when logged.
+        FitnessWorkoutSet:
+            type: object
+            properties:
+                number:
+                    type: integer
+                    format: int32
+                weightGrams:
+                    type: string
+                    description: Required even when the value is 0 for a bodyweight movement.
+                reps:
+                    type: integer
+                    format: int32
         GeneralSetting_CustomProfile:
             type: object
             properties:
@@ -3656,6 +5252,13 @@ components:
                         - $ref: '#/components/schemas/User'
                     description: The authenticated user.
             description: Response message for AuthService.GetCurrentUser.
+        GetSinBackupResponse:
+            type: object
+            properties:
+                backup:
+                    $ref: '#/components/schemas/SinBackup'
+                content:
+                    type: string
         GetUserWebhookSigningSecretResponse:
             type: object
             properties:
@@ -3671,6 +5274,38 @@ components:
                     description: The type of the serialized message.
             additionalProperties: true
             description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        Habit:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                notes:
+                    type: string
+                archived:
+                    type: boolean
+                doneToday:
+                    type: boolean
+                currentStreak:
+                    type: integer
+                    format: int32
+                doneLast30:
+                    type: integer
+                    format: int32
+            description: |-
+                Habit is a recurring practice such as 喝水 or 阅读.
+                 done_today, current_streak and done_last_30 are computed for the requested day.
+        HabitLog:
+            type: object
+            properties:
+                habitId:
+                    type: string
+                date:
+                    type: string
+                done:
+                    type: boolean
+            description: HabitLog is one day's check-in. Toggling an existing day removes it.
         IdentityProvider:
             required:
                 - type
@@ -4258,6 +5893,34 @@ components:
                          signs in as this user. Set by signing in through the provider, or declared
                          in a configuration file for a declared user.
             description: LinkedIdentity is an SSO identity linked to a user account.
+        ListAccountingCategoriesResponse:
+            type: object
+            properties:
+                categories:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AccountingCategory'
+        ListAccountingEntriesResponse:
+            type: object
+            properties:
+                entries:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AccountingEntry'
+        ListAssetAccountsResponse:
+            type: object
+            properties:
+                accounts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AssetAccount'
+        ListAssetSnapshotsResponse:
+            type: object
+            properties:
+                snapshots:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AssetSnapshot'
         ListAttachmentsResponse:
             type: object
             properties:
@@ -4270,6 +5933,50 @@ components:
                     type: string
                     description: A token to retrieve the next page. Empty when there are no more pages.
             description: Response message for AttachmentService.ListAttachments.
+        ListBodyMetricsResponse:
+            type: object
+            properties:
+                metrics:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/BodyMetric'
+                    description: Ascending by date.
+        ListFitnessGroupsResponse:
+            type: object
+            properties:
+                groups:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessGroup'
+        ListFitnessMealsResponse:
+            type: object
+            properties:
+                meals:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessMeal'
+        ListFitnessWorkoutsResponse:
+            type: object
+            properties:
+                workouts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessWorkout'
+        ListHabitLogsResponse:
+            type: object
+            properties:
+                dates:
+                    type: array
+                    items:
+                        type: string
+                    description: YYYY-MM-DD dates on which the habit was done, ascending.
+        ListHabitsResponse:
+            type: object
+            properties:
+                habits:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Habit'
         ListIdentityProvidersResponse:
             type: object
             properties:
@@ -4378,6 +6085,34 @@ components:
                     type: string
                     description: A token to retrieve the next page. Empty when there are no more pages.
             description: Response message for UserService.ListPersonalAccessTokens.
+        ListScheduleEventsResponse:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScheduleEvent'
+        ListScheduleTodosResponse:
+            type: object
+            properties:
+                todos:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScheduleTodo'
+        ListSinBackupsResponse:
+            type: object
+            properties:
+                backups:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SinBackup'
+        ListSinPreferencesResponse:
+            type: object
+            properties:
+                preferences:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SinPreference'
         ListSpaceInvitationsResponse:
             type: object
             properties:
@@ -4996,6 +6731,45 @@ components:
                     description: When the new access token expires.
                     format: date-time
             description: Response message for AuthService.RefreshToken.
+        ScheduleEvent:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                notes:
+                    type: string
+                day:
+                    type: string
+                startTime:
+                    type: string
+                endTime:
+                    type: string
+            description: ScheduleEvent is a calendar entry. Start and end times are required.
+        ScheduleTodo:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                notes:
+                    type: string
+                day:
+                    type: string
+                startTime:
+                    type: string
+                    description: Optional 24-hour time, e.g. 09:30. Empty means no time set.
+                endTime:
+                    type: string
+                completed:
+                    type: boolean
+                priority:
+                    type: integer
+                    description: 0 = normal, 1 = important, 2 = urgent. Higher priorities sort first.
+                    format: int32
+            description: ScheduleTodo is a task on a day. Times are optional and use HH:MM.
         SetMemoAttachmentsRequest:
             required:
                 - name
@@ -5102,6 +6876,24 @@ components:
                          Call RefreshToken before this time.
                     format: date-time
             description: Response message for AuthService.SignIn.
+        SinBackup:
+            type: object
+            properties:
+                name:
+                    type: string
+                createdAt:
+                    type: string
+                sizeBytes:
+                    type: string
+                automatic:
+                    type: boolean
+        SinPreference:
+            type: object
+            properties:
+                key:
+                    type: string
+                value:
+                    type: string
         Space:
             required:
                 - title
@@ -5304,6 +7096,13 @@ components:
                     type: string
                     description: Optional. The recipient email address. If omitted, the current user's email address is used.
             description: Request message for InstanceService.TestInstanceEmailSetting.
+        ToggleHabitLogRequest:
+            type: object
+            properties:
+                habitId:
+                    type: string
+                date:
+                    type: string
         TranscribeRequest:
             required:
                 - audio
@@ -5339,6 +7138,130 @@ components:
                     type: string
                     description: Optional. The MIME type of the audio. If empty, the service detects it from the content.
             description: TranscriptionAudio is the audio input for a transcription.
+        UpdateAccountingCategoryRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+        UpdateAccountingEntryRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                direction:
+                    type: string
+                amountCents:
+                    type: string
+                categoryId:
+                    type: string
+                accountTitle:
+                    type: string
+                notes:
+                    type: string
+        UpdateAssetAccountRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                kind:
+                    type: string
+                notes:
+                    type: string
+        UpdateFitnessExerciseRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+        UpdateFitnessGroupRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+        UpdateFitnessMealRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                mealType:
+                    type: string
+                title:
+                    type: string
+                kcal:
+                    type: integer
+                    format: int32
+                notes:
+                    type: string
+        UpdateFitnessWorkoutRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                date:
+                    type: string
+                exerciseId:
+                    type: string
+                sets:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/FitnessWorkoutSet'
+        UpdateHabitRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                notes:
+                    type: string
+                archived:
+                    type: boolean
+        UpdateScheduleEventRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                notes:
+                    type: string
+                day:
+                    type: string
+                startTime:
+                    type: string
+                endTime:
+                    type: string
+        UpdateScheduleTodoRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                notes:
+                    type: string
+                day:
+                    type: string
+                startTime:
+                    type: string
+                endTime:
+                    type: string
+                completed:
+                    type: boolean
+                priority:
+                    type: integer
+                    format: int32
         UploadAttachmentRequest:
             required:
                 - writeOffset
@@ -5404,6 +7327,34 @@ components:
                     type: string
                     description: Optional. Total size of the file in bytes before media processing. Zero represents an empty file.
             description: UploadAttachmentSpec describes the attachment that a new upload creates.
+        UpsertAssetSnapshotRequest:
+            type: object
+            properties:
+                accountId:
+                    type: string
+                date:
+                    type: string
+                amountCents:
+                    type: string
+        UpsertBodyMetricRequest:
+            type: object
+            properties:
+                date:
+                    type: string
+                weightGrams:
+                    type: integer
+                    format: int32
+                bodyFatX10:
+                    type: integer
+                    format: int32
+                sleepMinutes:
+                    type: integer
+                    format: int32
+                steps:
+                    type: integer
+                    format: int32
+                notes:
+                    type: string
         UpsertMemoReactionRequest:
             required:
                 - parent
@@ -5420,6 +7371,13 @@ components:
                         - $ref: '#/components/schemas/Reaction'
                     description: Required. The reaction to upsert. Only reaction_type is used.
             description: Request message for MemoService.UpsertMemoReaction.
+        UpsertSinPreferenceRequest:
+            type: object
+            properties:
+                key:
+                    type: string
+                value:
+                    type: string
         UsageLimitsSetting_UsageLimit:
             type: object
             properties:
@@ -5905,10 +7863,23 @@ components:
 tags:
     - name: AIService
       description: AIService runs AI tasks through the AI providers configured on the instance.
+    - name: AccountingService
+      description: AccountingService manages each signed-in user's income/expense entries and categories.
+    - name: AssetService
+      description: |-
+        AssetService tracks each signed-in user's asset accounts and their valuation
+         snapshots. The latest snapshot per account is included in ListAssetAccounts so
+         the overview needs a single call.
     - name: AttachmentService
       description: AttachmentService manages files attached to memos.
     - name: AuthService
       description: 'AuthService manages sign-in sessions: it issues, refreshes, and revokes the tokens that authenticate API calls.'
+    - name: BodyService
+      description: 'BodyService records daily body metrics: weight, body fat, sleep and steps.'
+    - name: FitnessService
+      description: FitnessService manages each signed-in user's exercise catalog.
+    - name: HabitService
+      description: HabitService tracks recurring habits and their daily check-ins.
     - name: IdentityProviderService
       description: IdentityProviderService manages the external identity providers users can sign in with.
     - name: InstanceService
@@ -5917,6 +7888,12 @@ tags:
       description: |-
         MemoService manages memos and their attachments, relations, comments,
          reactions, and share links.
+    - name: ScheduleService
+      description: ScheduleService manages each signed-in user's todos and calendar events.
+    - name: SinPreferenceService
+      description: |-
+        SinPreferenceService stores small per-user key-value preferences (monthly
+         budget, monthly review notes, reminder switches) so they sync across devices.
     - name: SpaceService
       description: SpaceService manages collaborative spaces, their members and their invitations.
     - name: UserService

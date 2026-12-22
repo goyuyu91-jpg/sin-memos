@@ -78,7 +78,7 @@ function SpaceSwitcher({ className, size = "md" }: { className?: string; size?: 
   const spaceLabel = selectedSpace?.title || (selectedSpaceName ? extractSpaceUidFromName(selectedSpaceName) : "");
   const contextLabel = creatorUsername ? `${creatorLabel}${selectedSpaceName ? ` / ${spaceLabel}` : ""}` : spaceLabel;
   const showBrand = !creatorUsername && !selectedSpaceName;
-  const triggerLabel = showBrand ? t("common.memos") : contextLabel;
+  const triggerLabel = showBrand ? "Sin" : contextLabel;
   const allSpacesLabel = t("space.all-spaces");
 
   const handleOpenChange = (next: boolean) => {

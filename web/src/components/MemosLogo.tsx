@@ -2,7 +2,6 @@ import { useInstance } from "@/contexts/InstanceContext";
 import { getCustomLogoUrl } from "@/lib/branding";
 import { cn } from "@/lib/utils";
 import IdentityLabel from "./IdentityLabel";
-import { MemosMark } from "./MemosMark";
 
 interface Props {
   className?: string;
@@ -23,7 +22,7 @@ const LOGO_SCALE = {
 function MemosLogo({ collapsed, size = "md", as: Component = "div", className }: Props) {
   const scale = LOGO_SCALE[size];
   const { generalSetting: instanceGeneralSetting } = useInstance();
-  const title = instanceGeneralSetting.customProfile?.title || "Memos";
+  const title = instanceGeneralSetting.customProfile?.title || "Sin";
   const logoUrl = getCustomLogoUrl(instanceGeneralSetting.customProfile?.logoUrl);
 
   return (
@@ -46,13 +45,15 @@ function MemosLogo({ collapsed, size = "md", as: Component = "div", className }:
               decoding="async"
             />
           ) : (
-            <MemosMark
-              size={scale.mark}
-              className="text-primary"
-              label={collapsed ? title : undefined}
-              // Like dotcom's lockup, trim transparent margins so the gap follows the visible bird.
-              {...(!collapsed ? { viewBox: "112 32 288 448", width: Math.ceil((scale.mark * 288) / 448) } : {})}
-            />
+            <span
+              className="sin-mark"
+              style={{ width: scale.mark, height: scale.mark }}
+              role={collapsed ? "img" : undefined}
+              aria-label={collapsed ? title : undefined}
+              aria-hidden={collapsed ? undefined : true}
+            >
+              S
+            </span>
           )
         }
       />

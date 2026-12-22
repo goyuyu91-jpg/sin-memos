@@ -17,8 +17,6 @@ import { useTranslate } from "@/utils/i18n";
 const GITHUB_COMMIT_URL_PREFIX = "https://github.com/usememos/memos/commit/";
 const GITHUB_RELEASE_URL_PREFIX = "https://github.com/usememos/memos/releases/tag/";
 
-const DEFAULT_TITLE = "Memos";
-
 /** One card per project link; the welcome guide reopens from a button in the same frame. */
 const PROJECT_CARD_CLASSES =
   "group flex h-full flex-col rounded-xl border border-border p-5 transition-colors hover:border-muted-foreground/40 hover:bg-muted/40 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring @min-[60rem]:p-6";
@@ -51,8 +49,6 @@ const About = () => {
   const { profile, generalSetting } = useInstance();
 
   const customProfile = generalSetting.customProfile;
-  const instanceTitle = customProfile?.title || DEFAULT_TITLE;
-  const isCustomBranded = instanceTitle !== DEFAULT_TITLE;
 
   const releaseTag = getReleaseTag(profile.version);
   const releaseUrl = releaseTag ? `${GITHUB_RELEASE_URL_PREFIX}${releaseTag}` : "";
@@ -63,12 +59,10 @@ const About = () => {
   const versionUrl = releaseUrl || commitUrl;
 
   const buildRows: { label: string; value: React.ReactNode }[] = [];
-  if (isCustomBranded) {
-    buildRows.push({
-      label: t("about.distribution"),
-      value: <span className="text-[13px] text-muted-foreground">{t("about.powered-by")}</span>,
-    });
-  }
+  buildRows.push({
+    label: t("about.distribution"),
+    value: <span className="text-[13px] text-muted-foreground">{t("about.powered-by")}</span>,
+  });
 
   const [guideOpen, setGuideOpen] = useState(false);
 
@@ -106,7 +100,7 @@ const About = () => {
               )}
             </div>
             <p className="mt-6 text-balance text-3xl leading-tight tracking-tight wrap-anywhere text-foreground sm:text-4xl">
-              {customProfile?.description || "Simple note-taking for your everyday thoughts."}
+              {customProfile?.description || "把生活的碎片，拼成自己的样子。"}
             </p>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground @min-[60rem]:text-lg">{t("about.description")}</p>
 

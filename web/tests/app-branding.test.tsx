@@ -48,7 +48,7 @@ describe("instance favicon", () => {
     instance.generalSetting.customProfile = { title: "Memos", logoUrl };
     render(<App />);
 
-    expect(icon).toHaveAttribute("href", "/favicon.svg?v=bird-blue");
+    expect(icon).toHaveAttribute("href", "/sin-favicon.svg?v=1");
     expect(icon).toHaveAttribute("type", "image/svg+xml");
   });
 
@@ -69,26 +69,26 @@ describe("instance favicon", () => {
     instance.generalSetting.customProfile = undefined;
     rerender(<App />);
 
-    expect(document.title).toBe("Memos");
-    expect(icon).toHaveAttribute("href", "/favicon.svg?v=bird-blue");
+    expect(document.title).toBe("Sin");
+    expect(icon).toHaveAttribute("href", "/sin-favicon.svg?v=1");
     expect(icon).toHaveAttribute("type", "image/svg+xml");
   });
 
   it("keeps the same favicon across system color schemes", () => {
     Object.assign(colorScheme, { matches: true });
     render(<App />);
-    expect(icon).toHaveAttribute("href", "/favicon.svg?v=bird-blue");
+    expect(icon).toHaveAttribute("href", "/sin-favicon.svg?v=1");
 
     act(() => {
       Object.assign(colorScheme, { matches: false });
       colorScheme.dispatchEvent(new Event("change"));
     });
-    expect(icon).toHaveAttribute("href", "/favicon.svg?v=bird-blue");
+    expect(icon).toHaveAttribute("href", "/sin-favicon.svg?v=1");
 
     act(() => {
       Object.assign(colorScheme, { matches: true });
       colorScheme.dispatchEvent(new Event("change"));
     });
-    expect(icon).toHaveAttribute("href", "/favicon.svg?v=bird-blue");
+    expect(icon).toHaveAttribute("href", "/sin-favicon.svg?v=1");
   });
 });

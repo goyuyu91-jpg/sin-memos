@@ -22,6 +22,48 @@ CREATE TABLE "user" (
 
 CREATE UNIQUE INDEX idx_user_email ON "user" (email);
 
+-- Sin fitness catalog
+CREATE TABLE fitness_group (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  seed_key TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 100,
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW()),
+  UNIQUE(owner_id, title),
+  UNIQUE(owner_id, seed_key)
+);
+CREATE INDEX idx_fitness_group_owner ON fitness_group(owner_id, created_ts);
+
+CREATE TABLE fitness_exercise (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  group_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW()),
+  UNIQUE(owner_id, group_id, title)
+);
+CREATE INDEX idx_fitness_exercise_owner_group ON fitness_exercise(owner_id, group_id, created_ts);
+
+CREATE TABLE fitness_workout (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  workout_date TEXT NOT NULL,
+  exercise_id TEXT NOT NULL,
+  group_title TEXT NOT NULL,
+  exercise_title TEXT NOT NULL,
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW())
+);
+CREATE INDEX idx_fitness_workout_owner_date ON fitness_workout(owner_id, workout_date, created_ts, id);
+
+CREATE TABLE fitness_workout_set (
+  workout_id TEXT NOT NULL,
+  set_number INTEGER NOT NULL,
+  weight_grams BIGINT NOT NULL CHECK (weight_grams >= 0),
+  reps INTEGER CHECK (reps > 0),
+  PRIMARY KEY (workout_id, set_number)
+);
+
 -- user_setting
 CREATE TABLE user_setting (
   user_id INTEGER NOT NULL,
@@ -154,3 +196,137 @@ CREATE TABLE user_identity (
 );
 
 CREATE INDEX idx_user_identity_user_id ON user_identity(user_id);
+
+CREATE TABLE schedule_todo (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  notes TEXT NOT NULL DEFAULT '',
+  day TEXT NOT NULL,
+  start_time TEXT,
+  end_time TEXT,
+  completed INTEGER NOT NULL DEFAULT 0,
+  priority INTEGER NOT NULL DEFAULT 0,
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW())
+);
+
+CREATE INDEX idx_schedule_todo_owner_day ON schedule_todo(owner_id, day, created_ts, id);
+
+CREATE TABLE schedule_event (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  notes TEXT NOT NULL DEFAULT '',
+  day TEXT NOT NULL,
+  start_time TEXT NOT NULL,
+  end_time TEXT NOT NULL,
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW())
+);
+
+CREATE INDEX idx_schedule_event_owner_day ON schedule_event(owner_id, day, start_time, id);
+
+CREATE TABLE accounting_category (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  direction TEXT NOT NULL CHECK (direction IN ('in', 'out')),
+  seed_key TEXT,
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW())
+);
+
+CREATE INDEX idx_accounting_category_owner ON accounting_category(owner_id, direction, created_ts, id);
+
+CREATE TABLE accounting_entry (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  entry_date TEXT NOT NULL,
+  direction TEXT NOT NULL CHECK (direction IN ('in', 'out')),
+  amount_cents BIGINT NOT NULL CHECK (amount_cents > 0),
+  category_id TEXT NOT NULL,
+  category_title TEXT NOT NULL,
+  account_title TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW())
+);
+
+CREATE INDEX idx_accounting_entry_owner_date ON accounting_entry(owner_id, entry_date, created_ts, id);
+
+CREATE TABLE fitness_meal (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  meal_date TEXT NOT NULL,
+  meal_type TEXT NOT NULL CHECK (meal_type IN ('breakfast', 'lunch', 'dinner', 'snack')),
+  title TEXT NOT NULL,
+  kcal INTEGER CHECK (kcal >= 0),
+  notes TEXT NOT NULL DEFAULT '',
+  created_ts BIGINT NOT NULL DEFAULT EXTRACT(EPOCH FROM NOW())
+);
+
+CREATE INDEX idx_fitness_meal_owner_date ON fitness_meal(owner_id, meal_date, created_ts, id);
+
+CREATE UNIQUE INDEX ux_accounting_category_seed ON accounting_category(owner_id, seed_key);
+
+CREATE TABLE asset_account (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('cash', 'bank', 'invest', 'property', 'other')),
+  notes TEXT NOT NULL DEFAULT '',
+  created_ts BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW()))
+);
+CREATE INDEX idx_asset_account_owner ON asset_account(owner_id, created_ts, id);
+CREATE TABLE asset_snapshot (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  account_id TEXT NOT NULL,
+  snap_date TEXT NOT NULL,
+  amount_cents BIGINT NOT NULL,
+  created_ts BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW())),
+  UNIQUE (owner_id, account_id, snap_date)
+);
+CREATE INDEX idx_asset_snapshot_owner_account ON asset_snapshot(owner_id, account_id, snap_date, id);
+CREATE TABLE habit (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  notes TEXT NOT NULL DEFAULT '',
+  archived BOOLEAN NOT NULL DEFAULT FALSE,
+  created_ts BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW()))
+);
+
+CREATE INDEX idx_habit_owner ON habit(owner_id, created_ts, id);
+
+CREATE TABLE habit_log (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  habit_id TEXT NOT NULL,
+  log_date TEXT NOT NULL,
+  created_ts BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW())),
+  UNIQUE (owner_id, habit_id, log_date)
+);
+
+CREATE INDEX idx_habit_log_owner ON habit_log(owner_id, habit_id, log_date);
+
+CREATE TABLE body_metric (
+  id TEXT PRIMARY KEY,
+  owner_id INTEGER NOT NULL,
+  metric_date TEXT NOT NULL,
+  weight_grams INTEGER,
+  body_fat_x10 INTEGER,
+  sleep_minutes INTEGER,
+  steps INTEGER,
+  notes TEXT NOT NULL DEFAULT '',
+  created_ts BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW())),
+  UNIQUE (owner_id, metric_date)
+);
+
+CREATE INDEX idx_body_metric_owner ON body_metric(owner_id, metric_date);
+
+
+CREATE TABLE sin_preference (
+  owner_id INTEGER NOT NULL,
+  pref_key TEXT NOT NULL,
+  pref_value TEXT NOT NULL DEFAULT '',
+  updated_ts BIGINT NOT NULL DEFAULT (EXTRACT(EPOCH FROM NOW())::BIGINT),
+  PRIMARY KEY (owner_id, pref_key)
+);

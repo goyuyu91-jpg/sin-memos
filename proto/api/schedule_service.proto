@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// ScheduleService manages each signed-in user's todos and calendar events.
+service ScheduleService {
+  rpc ListScheduleTodos(ListScheduleTodosRequest) returns (ListScheduleTodosResponse) {
+    option (google.api.http) = {get: "/api/sin/schedule/todos"};
+  }
+  rpc CreateScheduleTodo(CreateScheduleTodoRequest) returns (ScheduleTodo) {
+    option (google.api.http) = {
+      post: "/api/sin/schedule/todos"
+      body: "*"
+    };
+  }
+  rpc UpdateScheduleTodo(UpdateScheduleTodoRequest) returns (ScheduleTodo) {
+    option (google.api.http) = {
+      patch: "/api/sin/schedule/todos/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteScheduleTodo(DeleteScheduleTodoRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/schedule/todos/{id}"};
+  }
+  rpc ListScheduleEvents(ListScheduleEventsRequest) returns (ListScheduleEventsResponse) {
+    option (google.api.http) = {get: "/api/sin/schedule/events"};
+  }
+  rpc CreateScheduleEvent(CreateScheduleEventRequest) returns (ScheduleEvent) {
+    option (google.api.http) = {
+      post: "/api/sin/schedule/events"
+      body: "*"
+    };
+  }
+  rpc UpdateScheduleEvent(UpdateScheduleEventRequest) returns (ScheduleEvent) {
+    option (google.api.http) = {
+      patch: "/api/sin/schedule/events/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteScheduleEvent(DeleteScheduleEventRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/schedule/events/{id}"};
+  }
+}
+
+// ScheduleTodo is a task on a day. Times are optional and use HH:MM.
+message ScheduleTodo {
+  string id = 1;
+  string title = 2;
+  string notes = 3;
+  string day = 4;
+  // Optional 24-hour time, e.g. 09:30. Empty means no time set.
+  string start_time = 5;
+  string end_time = 6;
+  bool completed = 7;
+  // 0 = normal, 1 = important, 2 = urgent. Higher priorities sort first.
+  int32 priority = 8;
+}
+
+message ListScheduleTodosRequest {
+  // Exact day lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+  string day = 1;
+  // Inclusive range lookup. When both are set the day field is ignored.
+  string start_day = 2;
+  string end_day = 3;
+}
+
+message ListScheduleTodosResponse {
+  repeated ScheduleTodo todos = 1;
+}
+
+message CreateScheduleTodoRequest {
+  string title = 1;
+  string notes = 2;
+  string day = 3;
+  string start_time = 4;
+  string end_time = 5;
+  int32 priority = 6;
+}
+
+message UpdateScheduleTodoRequest {
+  string id = 1;
+  string title = 2;
+  string notes = 3;
+  string day = 4;
+  string start_time = 5;
+  string end_time = 6;
+  bool completed = 7;
+  int32 priority = 8;
+}
+
+message DeleteScheduleTodoRequest {
+  string id = 1;
+}
+
+// ScheduleEvent is a calendar entry. Start and end times are required.
+message ScheduleEvent {
+  string id = 1;
+  string title = 2;
+  string notes = 3;
+  string day = 4;
+  string start_time = 5;
+  string end_time = 6;
+}
+
+message ListScheduleEventsRequest {
+  // Exact day lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+  string day = 1;
+  // Inclusive range lookup. When both are set the day field is ignored.
+  string start_day = 2;
+  string end_day = 3;
+}
+
+message ListScheduleEventsResponse {
+  repeated ScheduleEvent events = 1;
+}
+
+message CreateScheduleEventRequest {
+  string title = 1;
+  string notes = 2;
+  string day = 3;
+  string start_time = 4;
+  string end_time = 5;
+}
+
+message UpdateScheduleEventRequest {
+  string id = 1;
+  string title = 2;
+  string notes = 3;
+  string day = 4;
+  string start_time = 5;
+  string end_time = 6;
+}
+
+message DeleteScheduleEventRequest {
+  string id = 1;
+}

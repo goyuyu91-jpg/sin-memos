@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { MemoEditor } from "@/components/MemoEditor";
 import { deriveDefaultCreateTimeFromFilters } from "@/components/MemoEditor/edit/utils/deriveDefaultCreateTime";
 import MemoView from "@/components/MemoView";
@@ -12,6 +13,7 @@ import { useSpaceContext } from "@/contexts/SpaceContext";
 import { useMemoFilters, useMemoSorting } from "@/hooks";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useMemoSuggestions } from "@/hooks/useMemoSuggestions";
+import { ROUTES } from "@/router/routes";
 import { State } from "@/types/proto/api/common_pb";
 import { Memo } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
@@ -45,7 +47,40 @@ const Home = () => {
   });
 
   return (
-    <div className="w-full min-h-full bg-background text-foreground">
+    <div className="sin-home w-full min-h-full bg-background text-foreground">
+      {onOwnHome && !selectedSpaceName && (
+        <header className="sin-masthead">
+          <div className="sin-masthead-top">
+            <span>PERSONAL FIELD NOTES</span>
+            <span>VOL. 01 / SIN</span>
+          </div>
+          <div className="sin-masthead-main">
+            <span className="sin-wordmark">
+              Sin<span className="sin-wordmark-dot">.</span>
+            </span>
+            <span className="sin-masthead-note">
+              每一页
+              <br />
+              都是生活的证据。
+            </span>
+          </div>
+          <nav className="sin-tabs" aria-label="Sin 页面">
+            <Link to={ROUTES.SIN_TODAY}>01 / 今日</Link>
+            <Link to={ROUTES.SIN_WEEK}>02 / 本周</Link>
+            <Link to={ROUTES.HOME} aria-current="page">
+              03 / 记录
+            </Link>
+            <Link to={ROUTES.SIN_FITNESS_DAY}>04 / 健身</Link>
+            <Link to={ROUTES.SIN_ACCOUNTING}>05 / 记账</Link>
+            <Link to={ROUTES.SIN_ASSETS}>06 / 资产</Link>
+            <Link to={ROUTES.SIN_HABITS}>07 / 习惯</Link>
+            <Link to={ROUTES.SIN_REVIEW}>08 / 复盘</Link>
+            <Link to={ROUTES.SIN_BOARD}>09 / 月展</Link>
+            <Link to={ROUTES.SIN_YEAR}>10 / 年览</Link>
+            <Link to={ROUTES.SIN_SEARCH}>11 / 搜索</Link>
+          </nav>
+        </header>
+      )}
       <WelcomeGuideDialog open={welcomeGuide.open} onOpenChange={welcomeGuide.onOpenChange} />
       <NewMemoProvider>
         <PagedMemoList

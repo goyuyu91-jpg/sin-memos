@@ -31,6 +31,17 @@ const Setting = lazyWithReload(() => import("@/pages/Setting"));
 const MemoViews = lazyWithReload(() => import("@/pages/MemoViews"));
 const SignIn = lazyWithReload(() => import("@/pages/SignIn"));
 const SignUp = lazyWithReload(() => import("@/pages/SignUp"));
+const SinOverview = lazyWithReload(() => import("@/pages/SinOverview"));
+const SinFitness = lazyWithReload(() => import("@/pages/SinFitness"));
+const SinWorkoutDay = lazyWithReload(() => import("@/pages/SinWorkoutDay"));
+const SinAccounting = lazyWithReload(() => import("@/pages/SinAccounting"));
+const SinAssets = lazyWithReload(() => import("@/pages/SinAssets"));
+const SinHabits = lazyWithReload(() => import("@/pages/SinHabits"));
+const SinReview = lazyWithReload(() => import("@/pages/SinReview"));
+const SinMonthBoard = lazyWithReload(() => import("@/pages/SinMonthBoard"));
+const SinYearReview = lazyWithReload(() => import("@/pages/SinYearReview"));
+const SinSearch = lazyWithReload(() => import("@/pages/SinSearch"));
+const SinWeekReview = lazyWithReload(() => import("@/pages/SinWeekReview"));
 
 const HomeRoute = () => {
   const { isIdentityInitialized } = useAuth();
@@ -108,6 +119,18 @@ export const routeConfig: RouteObject[] = [
               {
                 element: <RequireAuthRoute />,
                 children: [
+                  { path: Routes.SIN_TODAY, element: <SinOverview period="today" /> },
+                  { path: Routes.SIN_WEEK, element: <SinOverview period="week" /> },
+                  { path: Routes.SIN_FITNESS, element: <SinFitness /> },
+                  { path: Routes.SIN_FITNESS_DAY, element: <SinWorkoutDay /> },
+                  { path: Routes.SIN_ACCOUNTING, element: <SinAccounting /> },
+                  { path: Routes.SIN_ASSETS, element: <SinAssets /> },
+                  { path: Routes.SIN_HABITS, element: <SinHabits /> },
+                  { path: Routes.SIN_REVIEW, element: <SinReview /> },
+                  { path: Routes.SIN_BOARD, element: <SinMonthBoard /> },
+                  { path: Routes.SIN_YEAR, element: <SinYearReview /> },
+                  { path: Routes.SIN_SEARCH, element: <SinSearch /> },
+                  { path: Routes.SIN_WEEK_REVIEW, element: <SinWeekReview /> },
                   { path: Routes.ARCHIVED, element: <Archived /> },
                   {
                     element: <RequireFullInitializationRoute />,

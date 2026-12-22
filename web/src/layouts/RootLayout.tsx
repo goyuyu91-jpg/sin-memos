@@ -9,6 +9,10 @@ import AppSidebar, {
   SidebarResizeHandle,
   useSidebarWidth,
 } from "@/components/AppSidebar";
+import SinAutoBackup from "@/components/SinAutoBackup";
+import SinCommandPalette from "@/components/SinCommandPalette";
+import SinHotkeys from "@/components/SinHotkeys";
+import SinReminders from "@/components/SinReminders";
 import { AppSidebarProvider } from "@/contexts/AppSidebarContext";
 import { GlobalMemoEditorProvider } from "@/contexts/GlobalMemoEditorContext";
 import { useInstance } from "@/contexts/InstanceContext";
@@ -105,6 +109,10 @@ const RootLayoutContent = () => {
         <Outlet />
       </main>
       <QuickFindDialog />
+      <SinAutoBackup />
+      <SinReminders />
+      <SinCommandPalette />
+      <SinHotkeys />
     </div>
   );
 };

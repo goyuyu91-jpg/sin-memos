@@ -49,20 +49,19 @@ describe("<About>", () => {
   it("renders the identity hero with a linked version chip", () => {
     renderAbout();
 
-    expect(screen.getByRole("heading", { name: "Memos" })).toBeInTheDocument();
-    expect(document.querySelector(".memos-mark")).toHaveAttribute("fill", "currentColor");
-    expect(document.querySelector(".memos-mark")).toHaveAttribute("height", "48");
-    expect(screen.getByText("Simple note-taking for your everyday thoughts.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sin" })).toBeInTheDocument();
+    expect(document.querySelector(".sin-mark")).toHaveStyle({ height: "48px" });
+    expect(screen.getByText("把生活的碎片，拼成自己的样子。")).toBeInTheDocument();
     expect(screen.getByText("about.description")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Version\s*v0\.25\.0/ })).toHaveAttribute(
       "href",
       "https://github.com/usememos/memos/releases/tag/v0.25.0",
     );
-    expect(screen.getByRole("heading", { name: "Memos" }).parentElement).toContainElement(
+    expect(screen.getByRole("heading", { name: "Sin" }).parentElement).toContainElement(
       screen.getByRole("link", { name: /Version\s*v0\.25\.0/ }),
     );
     expect(screen.queryByRole("link", { name: "0123456" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "about.build" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "about.build" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "MIT" })).not.toBeInTheDocument();
   });
 
@@ -75,7 +74,7 @@ describe("<About>", () => {
       "href",
       "https://github.com/usememos/memos/commit/0123456789abcdef0123456789abcdef01234567",
     );
-    expect(screen.queryByRole("heading", { name: "about.build" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "about.build" })).toBeInTheDocument();
   });
 
   it("links to the project homepage, docs, API docs, GitHub, and Web Clipper", () => {
@@ -124,7 +123,7 @@ describe("<About>", () => {
     expect(screen.getByText("dev")).toBeInTheDocument();
     expect(screen.queryByText("vdev")).not.toBeInTheDocument();
     expect(screen.queryByText(/unknown/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "about.build" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "about.build" })).toBeInTheDocument();
   });
 
   it("shows the demo badge on demo instances", () => {
@@ -144,7 +143,7 @@ describe("<About>", () => {
 
     expect(screen.getByRole("heading", { name: "Team Notes" })).toBeInTheDocument();
     expect(screen.getByText("Our shared scratchpad.")).toBeInTheDocument();
-    expect(screen.queryByText("Simple note-taking for your everyday thoughts.")).not.toBeInTheDocument();
+    expect(screen.queryByText("把生活的碎片，拼成自己的样子。")).not.toBeInTheDocument();
     expect(document.querySelector("img")).toHaveAttribute("src", "/custom-logo.png");
     expect(screen.getByText("Powered by Memos")).toBeInTheDocument();
   });

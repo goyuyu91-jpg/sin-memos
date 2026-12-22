@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// AssetService tracks each signed-in user's asset accounts and their valuation
+// snapshots. The latest snapshot per account is included in ListAssetAccounts so
+// the overview needs a single call.
+service AssetService {
+  rpc ListAssetAccounts(ListAssetAccountsRequest) returns (ListAssetAccountsResponse) {
+    option (google.api.http) = {get: "/api/sin/assets/accounts"};
+  }
+  rpc CreateAssetAccount(CreateAssetAccountRequest) returns (AssetAccount) {
+    option (google.api.http) = {
+      post: "/api/sin/assets/accounts"
+      body: "*"
+    };
+  }
+  rpc UpdateAssetAccount(UpdateAssetAccountRequest) returns (AssetAccount) {
+    option (google.api.http) = {
+      patch: "/api/sin/assets/accounts/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteAssetAccount(DeleteAssetAccountRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/assets/accounts/{id}"};
+  }
+  rpc ListAssetSnapshots(ListAssetSnapshotsRequest) returns (ListAssetSnapshotsResponse) {
+    option (google.api.http) = {get: "/api/sin/assets/snapshots"};
+  }
+  rpc UpsertAssetSnapshot(UpsertAssetSnapshotRequest) returns (AssetSnapshot) {
+    option (google.api.http) = {
+      post: "/api/sin/assets/snapshots"
+      body: "*"
+    };
+  }
+  rpc DeleteAssetSnapshot(DeleteAssetSnapshotRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/assets/snapshots/{id}"};
+  }
+}
+
+// AssetAccount is a named bucket of wealth, e.g. 招行储蓄卡 or 股票账户.
+// Kind is one of cash, bank, invest, property, other.
+message AssetAccount {
+  string id = 1;
+  string title = 2;
+  string kind = 3;
+  string notes = 4;
+  // Latest valuation in integer cents; unset when no snapshot exists.
+  // Negative values represent liabilities such as loans.
+  optional int64 latest_amount_cents = 5;
+  optional string latest_date = 6;
+}
+
+message ListAssetAccountsRequest {}
+
+message ListAssetAccountsResponse {
+  repeated AssetAccount accounts = 1;
+}
+
+message CreateAssetAccountRequest {
+  string title = 1;
+  string kind = 2;
+  string notes = 3;
+}
+
+message UpdateAssetAccountRequest {
+  string id = 1;
+  string title = 2;
+  string kind = 3;
+  string notes = 4;
+}
+
+message DeleteAssetAccountRequest {
+  string id = 1;
+}
+
+// AssetSnapshot is a point-in-time valuation. One snapshot per account per day;
+// recording again on the same day overwrites the value.
+message AssetSnapshot {
+  string id = 1;
+  string account_id = 2;
+  // YYYY-MM-DD.
+  string date = 3;
+  int64 amount_cents = 4;
+}
+
+message ListAssetSnapshotsRequest {
+  string account_id = 1;
+}
+
+message ListAssetSnapshotsResponse {
+  repeated AssetSnapshot snapshots = 1;
+}
+
+message UpsertAssetSnapshotRequest {
+  string account_id = 1;
+  string date = 2;
+  int64 amount_cents = 3;
+}
+
+message DeleteAssetSnapshotRequest {
+  string id = 1;
+}

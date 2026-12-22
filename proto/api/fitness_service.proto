@@ -1,0 +1,204 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// FitnessService manages each signed-in user's exercise catalog.
+service FitnessService {
+  rpc ListFitnessGroups(ListFitnessGroupsRequest) returns (ListFitnessGroupsResponse) {
+    option (google.api.http) = {get: "/api/sin/fitness/groups"};
+  }
+  rpc CreateFitnessGroup(CreateFitnessGroupRequest) returns (FitnessGroup) {
+    option (google.api.http) = {
+      post: "/api/sin/fitness/groups"
+      body: "*"
+    };
+  }
+  rpc UpdateFitnessGroup(UpdateFitnessGroupRequest) returns (FitnessGroup) {
+    option (google.api.http) = {
+      patch: "/api/sin/fitness/groups/{id}"
+      body: "*"
+    };
+  }
+  rpc CreateFitnessExercise(CreateFitnessExerciseRequest) returns (FitnessExercise) {
+    option (google.api.http) = {
+      post: "/api/sin/fitness/exercises"
+      body: "*"
+    };
+  }
+  rpc UpdateFitnessExercise(UpdateFitnessExerciseRequest) returns (FitnessExercise) {
+    option (google.api.http) = {
+      patch: "/api/sin/fitness/exercises/{id}"
+      body: "*"
+    };
+  }
+  rpc ListFitnessWorkouts(ListFitnessWorkoutsRequest) returns (ListFitnessWorkoutsResponse) {
+    option (google.api.http) = {get: "/api/sin/fitness/workouts"};
+  }
+  rpc CreateFitnessWorkout(CreateFitnessWorkoutRequest) returns (FitnessWorkout) {
+    option (google.api.http) = {
+      post: "/api/sin/fitness/workouts"
+      body: "*"
+    };
+  }
+  rpc UpdateFitnessWorkout(UpdateFitnessWorkoutRequest) returns (FitnessWorkout) {
+    option (google.api.http) = {
+      patch: "/api/sin/fitness/workouts/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteFitnessWorkout(DeleteFitnessWorkoutRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/fitness/workouts/{id}"};
+  }
+  rpc ListFitnessMeals(ListFitnessMealsRequest) returns (ListFitnessMealsResponse) {
+    option (google.api.http) = {get: "/api/sin/fitness/meals"};
+  }
+  rpc CreateFitnessMeal(CreateFitnessMealRequest) returns (FitnessMeal) {
+    option (google.api.http) = {
+      post: "/api/sin/fitness/meals"
+      body: "*"
+    };
+  }
+  rpc UpdateFitnessMeal(UpdateFitnessMealRequest) returns (FitnessMeal) {
+    option (google.api.http) = {
+      patch: "/api/sin/fitness/meals/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteFitnessMeal(DeleteFitnessMealRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/fitness/meals/{id}"};
+  }
+}
+
+message FitnessGroup {
+  string id = 1;
+  string title = 2;
+  repeated FitnessExercise exercises = 3;
+}
+
+message FitnessExercise {
+  string id = 1;
+  string group_id = 2;
+  string title = 3;
+}
+
+message ListFitnessGroupsRequest {}
+
+message ListFitnessGroupsResponse {
+  repeated FitnessGroup groups = 1;
+}
+
+message CreateFitnessGroupRequest {
+  string title = 1;
+}
+
+message UpdateFitnessGroupRequest {
+  string id = 1;
+  string title = 2;
+}
+
+message CreateFitnessExerciseRequest {
+  string group_id = 1;
+  string title = 2;
+}
+
+message UpdateFitnessExerciseRequest {
+  string id = 1;
+  string title = 2;
+}
+
+// FitnessWorkout stores the exercise and group names as they were when logged.
+message FitnessWorkout {
+  string id = 1;
+  string date = 2;
+  string exercise_id = 3;
+  string group_title = 4;
+  string exercise_title = 5;
+  repeated FitnessWorkoutSet sets = 6;
+}
+
+message FitnessWorkoutSet {
+  int32 number = 1;
+  // Required even when the value is 0 for a bodyweight movement.
+  optional int64 weight_grams = 2;
+  optional int32 reps = 3;
+}
+
+message ListFitnessWorkoutsRequest {
+  // Exact date lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+  string date = 1;
+  // Inclusive range lookup. When both are set the date field is ignored.
+  string start_date = 2;
+  string end_date = 3;
+}
+
+message ListFitnessWorkoutsResponse {
+  repeated FitnessWorkout workouts = 1;
+}
+
+message CreateFitnessWorkoutRequest {
+  string date = 1;
+  string exercise_id = 2;
+  repeated FitnessWorkoutSet sets = 3;
+}
+
+message UpdateFitnessWorkoutRequest {
+  string id = 1;
+  string date = 2;
+  string exercise_id = 3;
+  repeated FitnessWorkoutSet sets = 4;
+}
+
+message DeleteFitnessWorkoutRequest {
+  string id = 1;
+}
+
+// FitnessMeal is one logged meal on a day. Meal types: breakfast, lunch, dinner, snack.
+message FitnessMeal {
+  string id = 1;
+  // YYYY-MM-DD.
+  string date = 2;
+  string meal_type = 3;
+  // Food name(s), e.g. 鸡胸肉沙拉.
+  string title = 4;
+  // Optional estimated energy in kcal.
+  optional int32 kcal = 5;
+  string notes = 6;
+}
+
+message ListFitnessMealsRequest {
+  // Exact date lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+  string date = 1;
+  // Inclusive range lookup. When both are set the date field is ignored.
+  string start_date = 2;
+  string end_date = 3;
+}
+
+message ListFitnessMealsResponse {
+  repeated FitnessMeal meals = 1;
+}
+
+message CreateFitnessMealRequest {
+  string date = 1;
+  string meal_type = 2;
+  string title = 3;
+  optional int32 kcal = 4;
+  string notes = 5;
+}
+
+message UpdateFitnessMealRequest {
+  string id = 1;
+  string date = 2;
+  string meal_type = 3;
+  string title = 4;
+  optional int32 kcal = 5;
+  string notes = 6;
+}
+
+message DeleteFitnessMealRequest {
+  string id = 1;
+}

@@ -22,6 +22,50 @@ CREATE TABLE `user` (
 
 CREATE UNIQUE INDEX `idx_user_email` ON `user` (`email`);
 
+-- Sin fitness catalog
+CREATE TABLE `fitness_group` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `title` VARCHAR(256) NOT NULL,
+  `seed_key` VARCHAR(32) DEFAULT NULL,
+  `sort_order` INT NOT NULL DEFAULT 100,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `idx_fitness_group_owner_title` (`owner_id`, `title`),
+  UNIQUE KEY `idx_fitness_group_owner_seed` (`owner_id`, `seed_key`),
+  KEY `idx_fitness_group_owner` (`owner_id`, `created_ts`)
+);
+
+CREATE TABLE `fitness_exercise` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `group_id` VARCHAR(36) NOT NULL,
+  `title` VARCHAR(256) NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `idx_fitness_exercise_owner_group_title` (`owner_id`, `group_id`, `title`),
+  KEY `idx_fitness_exercise_owner_group` (`owner_id`, `group_id`, `created_ts`)
+);
+
+CREATE TABLE `fitness_workout` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `workout_date` VARCHAR(10) NOT NULL,
+  `exercise_id` VARCHAR(36) NOT NULL,
+  `group_title` VARCHAR(256) NOT NULL,
+  `exercise_title` VARCHAR(256) NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_fitness_workout_owner_date` (`owner_id`, `workout_date`, `created_ts`, `id`)
+);
+
+CREATE TABLE `fitness_workout_set` (
+  `workout_id` VARCHAR(36) NOT NULL,
+  `set_number` INT NOT NULL,
+  `weight_grams` BIGINT NOT NULL,
+  `reps` INT DEFAULT NULL,
+  PRIMARY KEY (`workout_id`, `set_number`),
+  CONSTRAINT `chk_fitness_weight` CHECK (`weight_grams` >= 0),
+  CONSTRAINT `chk_fitness_reps` CHECK (`reps` > 0)
+);
+
 -- user_setting
 CREATE TABLE `user_setting` (
   `user_id` INT NOT NULL,
@@ -154,3 +198,135 @@ CREATE TABLE `user_identity` (
 );
 
 CREATE INDEX `idx_user_identity_user_id` ON `user_identity`(`user_id`);
+
+CREATE TABLE `schedule_todo` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `title` VARCHAR(256) NOT NULL,
+  `notes` TEXT NOT NULL,
+  `day` VARCHAR(10) NOT NULL,
+  `start_time` VARCHAR(5) DEFAULT NULL,
+  `end_time` VARCHAR(5) DEFAULT NULL,
+  `completed` TINYINT NOT NULL DEFAULT 0,
+  `priority` INT NOT NULL DEFAULT 0,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_schedule_todo_owner_day` (`owner_id`, `day`, `created_ts`, `id`)
+);
+
+CREATE TABLE `schedule_event` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `title` VARCHAR(256) NOT NULL,
+  `notes` TEXT NOT NULL,
+  `day` VARCHAR(10) NOT NULL,
+  `start_time` VARCHAR(5) NOT NULL,
+  `end_time` VARCHAR(5) NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_schedule_event_owner_day` (`owner_id`, `day`, `start_time`, `id`)
+);
+
+CREATE TABLE `accounting_category` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `title` VARCHAR(80) NOT NULL,
+  `direction` VARCHAR(3) NOT NULL,
+  `seed_key` VARCHAR(64) DEFAULT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_accounting_category_owner` (`owner_id`, `direction`, `created_ts`, `id`),
+  CONSTRAINT `chk_accounting_category_direction` CHECK (`direction` IN ('in', 'out'))
+);
+
+CREATE TABLE `accounting_entry` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `entry_date` VARCHAR(10) NOT NULL,
+  `direction` VARCHAR(3) NOT NULL,
+  `amount_cents` BIGINT NOT NULL,
+  `category_id` VARCHAR(36) NOT NULL,
+  `category_title` VARCHAR(80) NOT NULL,
+  `account_title` VARCHAR(80) NOT NULL DEFAULT '',
+  `notes` TEXT NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_accounting_entry_owner_date` (`owner_id`, `entry_date`, `created_ts`, `id`),
+  CONSTRAINT `chk_accounting_entry_direction` CHECK (`direction` IN ('in', 'out')),
+  CONSTRAINT `chk_accounting_entry_amount` CHECK (`amount_cents` > 0)
+);
+
+CREATE TABLE `fitness_meal` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `meal_date` VARCHAR(10) NOT NULL,
+  `meal_type` VARCHAR(12) NOT NULL,
+  `title` VARCHAR(160) NOT NULL,
+  `kcal` INT DEFAULT NULL,
+  `notes` TEXT NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_fitness_meal_owner_date` (`owner_id`, `meal_date`, `created_ts`, `id`),
+  CONSTRAINT `chk_fitness_meal_type` CHECK (`meal_type` IN ('breakfast', 'lunch', 'dinner', 'snack')),
+  CONSTRAINT `chk_fitness_meal_kcal` CHECK (`kcal` >= 0)
+);
+
+CREATE UNIQUE INDEX ux_accounting_category_seed ON accounting_category(owner_id, seed_key);
+
+CREATE TABLE `asset_account` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `title` VARCHAR(80) NOT NULL,
+  `kind` VARCHAR(8) NOT NULL,
+  `notes` VARCHAR(500) NOT NULL DEFAULT '',
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_asset_account_owner` (`owner_id`, `created_ts`, `id`),
+  CONSTRAINT `chk_asset_account_kind` CHECK (`kind` IN ('cash', 'bank', 'invest', 'property', 'other'))
+);
+CREATE TABLE `asset_snapshot` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `account_id` VARCHAR(36) NOT NULL,
+  `snap_date` VARCHAR(10) NOT NULL,
+  `amount_cents` BIGINT NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `ux_asset_snapshot_day` (`owner_id`, `account_id`, `snap_date`),
+  KEY `idx_asset_snapshot_owner_account` (`owner_id`, `account_id`, `snap_date`, `id`)
+);
+CREATE TABLE `habit` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `title` VARCHAR(80) NOT NULL,
+  `notes` VARCHAR(500) NOT NULL DEFAULT '',
+  `archived` BOOLEAN NOT NULL DEFAULT FALSE,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `idx_habit_owner` (`owner_id`, `created_ts`, `id`)
+);
+
+CREATE TABLE `habit_log` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `habit_id` VARCHAR(36) NOT NULL,
+  `log_date` VARCHAR(10) NOT NULL,
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `ux_habit_log_day` (`owner_id`, `habit_id`, `log_date`),
+  KEY `idx_habit_log_owner` (`owner_id`, `habit_id`, `log_date`)
+);
+
+CREATE TABLE `body_metric` (
+  `id` VARCHAR(36) NOT NULL PRIMARY KEY,
+  `owner_id` INT NOT NULL,
+  `metric_date` VARCHAR(10) NOT NULL,
+  `weight_grams` INT DEFAULT NULL,
+  `body_fat_x10` INT DEFAULT NULL,
+  `sleep_minutes` INT DEFAULT NULL,
+  `steps` INT DEFAULT NULL,
+  `notes` VARCHAR(500) NOT NULL DEFAULT '',
+  `created_ts` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `ux_body_metric_day` (`owner_id`, `metric_date`),
+  KEY `idx_body_metric_owner` (`owner_id`, `metric_date`)
+);
+
+
+CREATE TABLE sin_preference (
+  owner_id INT NOT NULL,
+  pref_key VARCHAR(100) NOT NULL,
+  pref_value TEXT NOT NULL,
+  updated_ts BIGINT NOT NULL DEFAULT (UNIX_TIMESTAMP()),
+  PRIMARY KEY (owner_id, pref_key)
+);

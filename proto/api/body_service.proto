@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// BodyService records daily body metrics: weight, body fat, sleep and steps.
+service BodyService {
+  rpc ListBodyMetrics(ListBodyMetricsRequest) returns (ListBodyMetricsResponse) {
+    option (google.api.http) = {get: "/api/sin/body/metrics"};
+  }
+  rpc UpsertBodyMetric(UpsertBodyMetricRequest) returns (BodyMetric) {
+    option (google.api.http) = {
+      post: "/api/sin/body/metrics"
+      body: "*"
+    };
+  }
+  rpc DeleteBodyMetric(DeleteBodyMetricRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/body/metrics/{id}"};
+  }
+}
+
+// BodyMetric is one day's measurement. Fields left unset are not recorded.
+// Recording again on the same date overwrites the previous entry.
+message BodyMetric {
+  string id = 1;
+  // YYYY-MM-DD.
+  string date = 2;
+  // Weight in grams, e.g. 70500 = 70.5 kg.
+  optional int32 weight_grams = 3;
+  // Body fat in tenths of a percent, e.g. 185 = 18.5%.
+  optional int32 body_fat_x10 = 4;
+  optional int32 sleep_minutes = 5;
+  optional int32 steps = 6;
+  string notes = 7;
+}
+
+message ListBodyMetricsRequest {
+  string start_day = 1;
+  string end_day = 2;
+}
+
+message ListBodyMetricsResponse {
+  // Ascending by date.
+  repeated BodyMetric metrics = 1;
+}
+
+message UpsertBodyMetricRequest {
+  string date = 1;
+  optional int32 weight_grams = 2;
+  optional int32 body_fat_x10 = 3;
+  optional int32 sleep_minutes = 4;
+  optional int32 steps = 5;
+  string notes = 6;
+}
+
+message DeleteBodyMetricRequest {
+  string id = 1;
+}

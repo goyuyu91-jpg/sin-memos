@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./themes/default.css";
+@import "./sin.css";
 
 /*
  * Rich text in the memo editor: everything outside its source mode, which shows the

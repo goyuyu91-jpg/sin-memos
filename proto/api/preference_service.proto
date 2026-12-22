@@ -1,0 +1,117 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// SinPreferenceService stores small per-user key-value preferences (monthly
+// budget, monthly review notes, reminder switches) so they sync across devices.
+service SinPreferenceService {
+  rpc ListSinPreferences(ListSinPreferencesRequest) returns (ListSinPreferencesResponse) {
+    option (google.api.http) = {get: "/api/sin/preferences"};
+  }
+  rpc UpsertSinPreference(UpsertSinPreferenceRequest) returns (SinPreference) {
+    option (google.api.http) = {
+      put: "/api/sin/preferences"
+      body: "*"
+    };
+  }
+  rpc DeleteSinPreference(DeleteSinPreferenceRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/preferences/{key}"};
+  }
+  rpc CreateSinBackup(CreateSinBackupRequest) returns (SinBackup) {
+    option (google.api.http) = {
+      post: "/api/sin/backups"
+      body: "*"
+    };
+  }
+  rpc ListSinBackups(ListSinBackupsRequest) returns (ListSinBackupsResponse) {
+    option (google.api.http) = {get: "/api/sin/backups"};
+  }
+  rpc GetSinBackup(GetSinBackupRequest) returns (GetSinBackupResponse) {
+    option (google.api.http) = {get: "/api/sin/backups/{name}"};
+  }
+  rpc ExportSinAttachmentBackup(ExportSinAttachmentBackupRequest) returns (ExportSinAttachmentBackupResponse) {
+    option (google.api.http) = {get: "/api/sin/attachment-backup"};
+  }
+  rpc ExportSinFullBackup(ExportSinFullBackupRequest) returns (ExportSinFullBackupResponse) {
+    option (google.api.http) = {
+      post: "/api/sin/full-backup"
+      body: "*"
+    };
+  }
+}
+
+message SinPreference {
+  string key = 1;
+  string value = 2;
+}
+
+message ListSinPreferencesRequest {}
+
+message ListSinPreferencesResponse {
+  repeated SinPreference preferences = 1;
+}
+
+message UpsertSinPreferenceRequest {
+  string key = 1;
+  string value = 2;
+}
+
+message DeleteSinPreferenceRequest {
+  string key = 1;
+}
+
+message SinBackup {
+  string name = 1;
+  string created_at = 2;
+  int64 size_bytes = 3;
+  bool automatic = 4;
+}
+
+message CreateSinBackupRequest {
+  string content = 1;
+  bool automatic = 2;
+}
+
+message ListSinBackupsRequest {}
+
+message ListSinBackupsResponse {
+  repeated SinBackup backups = 1;
+}
+
+message GetSinBackupRequest {
+  string name = 1;
+}
+
+message GetSinBackupResponse {
+  SinBackup backup = 1;
+  string content = 2;
+}
+
+message ExportSinAttachmentBackupRequest {}
+
+message ExportSinAttachmentBackupResponse {
+  string filename = 1;
+  bytes content = 2;
+  int32 file_count = 3;
+  int64 total_bytes = 4;
+  int32 skipped_count = 5;
+}
+
+message ExportSinFullBackupRequest {
+  // Complete sin-backup JSON payload built by the client.
+  string content = 1;
+}
+
+message ExportSinFullBackupResponse {
+  string filename = 1;
+  bytes content = 2;
+  int64 data_bytes = 3;
+  int32 file_count = 4;
+  int64 total_bytes = 5;
+  int32 skipped_count = 6;
+}

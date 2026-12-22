@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// HabitService tracks recurring habits and their daily check-ins.
+service HabitService {
+  rpc ListHabits(ListHabitsRequest) returns (ListHabitsResponse) {
+    option (google.api.http) = {get: "/api/sin/habits"};
+  }
+  rpc CreateHabit(CreateHabitRequest) returns (Habit) {
+    option (google.api.http) = {
+      post: "/api/sin/habits"
+      body: "*"
+    };
+  }
+  rpc UpdateHabit(UpdateHabitRequest) returns (Habit) {
+    option (google.api.http) = {
+      patch: "/api/sin/habits/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteHabit(DeleteHabitRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/habits/{id}"};
+  }
+  rpc ToggleHabitLog(ToggleHabitLogRequest) returns (HabitLog) {
+    option (google.api.http) = {
+      post: "/api/sin/habits/logs/toggle"
+      body: "*"
+    };
+  }
+  rpc ListHabitLogs(ListHabitLogsRequest) returns (ListHabitLogsResponse) {
+    option (google.api.http) = {get: "/api/sin/habits/logs"};
+  }
+}
+
+// Habit is a recurring practice such as 喝水 or 阅读.
+// done_today, current_streak and done_last_30 are computed for the requested day.
+message Habit {
+  string id = 1;
+  string title = 2;
+  string notes = 3;
+  bool archived = 4;
+  bool done_today = 5;
+  int32 current_streak = 6;
+  int32 done_last_30 = 7;
+}
+
+message ListHabitsRequest {
+  // YYYY-MM-DD used for done_today/streak calculations.
+  string day = 1;
+}
+
+message ListHabitsResponse {
+  repeated Habit habits = 1;
+}
+
+message CreateHabitRequest {
+  string title = 1;
+  string notes = 2;
+}
+
+message UpdateHabitRequest {
+  string id = 1;
+  string title = 2;
+  string notes = 3;
+  bool archived = 4;
+}
+
+message DeleteHabitRequest {
+  string id = 1;
+}
+
+// HabitLog is one day's check-in. Toggling an existing day removes it.
+message HabitLog {
+  string habit_id = 1;
+  string date = 2;
+  bool done = 3;
+}
+
+message ToggleHabitLogRequest {
+  string habit_id = 1;
+  string date = 2;
+}
+
+message ListHabitLogsRequest {
+  string habit_id = 1;
+  string start_day = 2;
+  string end_day = 3;
+}
+
+message ListHabitLogsResponse {
+  // YYYY-MM-DD dates on which the habit was done, ascending.
+  repeated string dates = 1;
+}

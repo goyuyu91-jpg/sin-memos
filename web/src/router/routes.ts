@@ -3,6 +3,18 @@ import { extractSpaceUidFromName } from "@/lib/space-display";
 
 export const ROUTES = {
   HOME: "/",
+  SIN_TODAY: "/sin/today",
+  SIN_WEEK: "/sin/week",
+  SIN_FITNESS: "/sin/fitness",
+  SIN_FITNESS_DAY: "/sin/fitness/day",
+  SIN_ACCOUNTING: "/sin/accounting",
+  SIN_ASSETS: "/sin/assets",
+  SIN_HABITS: "/sin/habits",
+  SIN_REVIEW: "/sin/review",
+  SIN_BOARD: "/sin/board",
+  SIN_YEAR: "/sin/year",
+  SIN_SEARCH: "/sin/search",
+  SIN_WEEK_REVIEW: "/sin/week-review",
   ABOUT: "/about",
   ATTACHMENTS: "/attachments",
   INBOX: "/inbox",

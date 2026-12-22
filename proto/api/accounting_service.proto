@@ -1,0 +1,120 @@
+syntax = "proto3";
+
+package memos.api;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "gen/api";
+
+// AccountingService manages each signed-in user's income/expense entries and categories.
+service AccountingService {
+  rpc ListAccountingCategories(ListAccountingCategoriesRequest) returns (ListAccountingCategoriesResponse) {
+    option (google.api.http) = {get: "/api/sin/accounting/categories"};
+  }
+  rpc CreateAccountingCategory(CreateAccountingCategoryRequest) returns (AccountingCategory) {
+    option (google.api.http) = {
+      post: "/api/sin/accounting/categories"
+      body: "*"
+    };
+  }
+  rpc UpdateAccountingCategory(UpdateAccountingCategoryRequest) returns (AccountingCategory) {
+    option (google.api.http) = {
+      patch: "/api/sin/accounting/categories/{id}"
+      body: "*"
+    };
+  }
+  rpc ListAccountingEntries(ListAccountingEntriesRequest) returns (ListAccountingEntriesResponse) {
+    option (google.api.http) = {get: "/api/sin/accounting/entries"};
+  }
+  rpc CreateAccountingEntry(CreateAccountingEntryRequest) returns (AccountingEntry) {
+    option (google.api.http) = {
+      post: "/api/sin/accounting/entries"
+      body: "*"
+    };
+  }
+  rpc UpdateAccountingEntry(UpdateAccountingEntryRequest) returns (AccountingEntry) {
+    option (google.api.http) = {
+      patch: "/api/sin/accounting/entries/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteAccountingEntry(DeleteAccountingEntryRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {delete: "/api/sin/accounting/entries/{id}"};
+  }
+}
+
+// AccountingCategory groups entries. Direction is "in" for income or "out" for expense.
+message AccountingCategory {
+  string id = 1;
+  string title = 2;
+  string direction = 3;
+}
+
+message ListAccountingCategoriesRequest {}
+
+message ListAccountingCategoriesResponse {
+  repeated AccountingCategory categories = 1;
+}
+
+message CreateAccountingCategoryRequest {
+  string title = 1;
+  string direction = 2;
+}
+
+message UpdateAccountingCategoryRequest {
+  string id = 1;
+  string title = 2;
+}
+
+// AccountingEntry stores money as integer cents to avoid floating point errors.
+// The category title is snapshotted so renames never rewrite history.
+message AccountingEntry {
+  string id = 1;
+  // YYYY-MM-DD.
+  string date = 2;
+  // "in" for income or "out" for expense.
+  string direction = 3;
+  // Positive amount in cents (1/100 of the base currency unit).
+  int64 amount_cents = 4;
+  string category_id = 5;
+  string category_title = 6;
+  // Free-form account name, e.g. 现金 or 招行储蓄卡.
+  string account_title = 7;
+  string notes = 8;
+}
+
+message ListAccountingEntriesRequest {
+  // Exact day lookup, e.g. 2026-11-18. Mutually exclusive with a range query.
+  string day = 1;
+  // Inclusive range lookup. When both are set the day field is ignored.
+  string start_day = 2;
+  string end_day = 3;
+}
+
+message ListAccountingEntriesResponse {
+  repeated AccountingEntry entries = 1;
+}
+
+message CreateAccountingEntryRequest {
+  string date = 1;
+  string direction = 2;
+  int64 amount_cents = 3;
+  string category_id = 4;
+  string account_title = 5;
+  string notes = 6;
+}
+
+message UpdateAccountingEntryRequest {
+  string id = 1;
+  string date = 2;
+  string direction = 3;
+  int64 amount_cents = 4;
+  string category_id = 5;
+  string account_title = 6;
+  string notes = 7;
+}
+
+message DeleteAccountingEntryRequest {
+  string id = 1;
+}

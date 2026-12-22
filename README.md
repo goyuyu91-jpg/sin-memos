@@ -1,83 +1,51 @@
-> ✨ Featured sponsor: [CodeRabbit — Industry-leading AI code reviews](https://coderabbit.link/usememos).
+# Sin · 个人记录与生活管理
 
-<h1 id="memos">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/brand/lockup-on-dark.svg" />
-    <img src="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/brand/lockup.svg" alt="Memos" width="220" />
-  </picture>
-</h1>
+基于 [Memos](https://github.com/usememos/memos) 的二次开发。把当天的笔记、待办、训练和收支放在同一个入口，按周、月和年回看变化。数据可以在本机保存，也可以通过备份包迁移。
 
-### Simple note-taking for your everyday thoughts.
+**Go · React · TypeScript · Protobuf / Connect · SQLite**
 
-Memos is an open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline. Your data stays yours, and you choose what to keep private or share.
+## 从一次训练看整个流程
 
-[Demo](https://demo.usememos.com) · [Install](#quick-start) · [Docs](https://usememos.com/docs) · [Discord](https://discord.gg/tfPJa4UmAv)
+在「今日」记录一次训练，给下一次训练设置提醒。在「健身」按日期查看动作、组数和重量，周末进入「复盘」对照训练记录和习惯打卡。换设备时，先预览备份，再恢复记录与附件。
 
-[![Docker pulls](https://img.shields.io/docker/pulls/neosmemo/memos?style=flat-square&logo=docker)](https://hub.docker.com/r/neosmemo/memos)
-[![Latest release](https://img.shields.io/github/v/release/usememos/memos?style=flat-square&label=Release)](https://github.com/usememos/memos/releases)
+| 二次开发内容 | 代码入口 |
+| --- | --- |
+| 今日视图、快捷记录和日程提醒 | [今日页面](web/src/pages/SinOverview.tsx) · [提醒逻辑](web/src/sinReminders.ts) · [日程服务](server/api/schedule_service.go) |
+| 动作库与按日训练记录 | [训练页面](web/src/pages/SinWorkoutDay.tsx) · [健身服务](server/api/fitness_service.go) |
+| 习惯、收支、资产与复盘 | [习惯](web/src/pages/SinHabits.tsx) · [记账](web/src/pages/SinAccounting.tsx) · [资产](web/src/pages/SinAssets.tsx) · [复盘](web/src/pages/SinReview.tsx) |
+| 自动快照、备份预览和恢复 | [快照服务](server/api/sin_backup_service.go) · [导入预览](web/src/sinBackupPreview.ts) · [恢复逻辑](web/src/sinFullBackupRestore.ts) |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/previews/timeline-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/previews/timeline-light.png" />
-  <img src="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/previews/timeline-light.png" alt="The Memos timeline with a memo composer and recent memos" />
-</picture>
+## 一个恢复细节
 
-## About Memos
+单独恢复附件时，新文件会获得新的标识。如果正文还引用旧标识，图片仍然打不开。Sin 会在恢复过程中建立新旧标识的对应关系，并区分两种写入范围。
 
-Memos is an open-source, self-hosted note-taking app for your everyday thoughts.
+- 导入完整备份包时，只重写本次新建笔记中的引用。
+- 单独恢复附件时，只检查与这批附件相关的既有笔记。如果正文没有引用旧标识，就跳过写入。
 
-- **Everyday writing.** A single sentence can be a whole memo, or you can take your time with a longer entry, using Markdown to give your words more structure.
-- **A personal timeline.** Each memo stays with the day you wrote it, bringing your thoughts together in a timeline you can look back through. Tags connect related thoughts across those days, making it easy to pick up a topic again or find something you remember writing.
-- **Your own data.** Your record lives on your own server, and your data stays yours.
-- **Sharing you control.** You choose what stays private, what to share with family and friends, and what to publish on the web. In shared spaces, you can write alongside others while each person keeps their own memos.
+[恢复测试](web/tests/sin-full-backup-restore.test.ts) 覆盖这两种场景，也检查重复导入和损坏的备份包。
 
-## Quick start
+## 本地运行
 
-With Docker installed, run:
+使用 Go 1.27.2、Node.js 24 和 pnpm 11.0.1。在仓库根目录依次执行以下命令。首次运行需要联网下载依赖。
 
-```bash
-docker run -d \
-  --name memos \
-  -p 5230:5230 \
-  -v ~/.memos:/var/opt/memos \
-  neosmemo/memos:stable
+```sh
+cd web
+pnpm install --frozen-lockfile
+pnpm release
+cd ..
+mkdir sin-data
+go run ./cmd/memos --addr 127.0.0.1 --port 8081 --data ./sin-data --instance-url http://127.0.0.1:8081
 ```
 
-Open http://localhost:5230 and create the first account. Everything Memos keeps is in `~/.memos`, so back up that one folder.
+打开 [本地首页](http://127.0.0.1:8081)，完成首次账户设置后进入 [今日](http://127.0.0.1:8081/sin/today)。复用已有数据目录时跳过建目录这一步。
 
-Other ways to run Memos, including Docker Compose, Kubernetes, and a plain binary, are in the [deployment guide](https://usememos.com/docs/deploy).
+在仓库根目录运行 Sin 前端测试。
 
-## Upgrading
+```sh
+cd web
+pnpm exec vitest run tests/sin-
+```
 
-Releases are tagged `YY.MM.N`, with release candidates as `YY.MM.N-rc.K` and no `v` prefix. The Docker tag `stable` follows stable releases, a month tag such as `26.10` follows the newest stable release of that month, and `canary` follows development builds. Coming from a release before v0.31.0, run [v0.31.0](https://github.com/usememos/memos/releases/tag/v0.31.0) once first; see the [upgrade requirements](store/migration/README.md).
+## 来源与许可
 
-## Around Memos
-
-- [Web Clipper](https://usememos.com/web-clipper) for [Chrome](https://chromewebstore.google.com/detail/memos-web-clipper/nebaoebnljalfegiidibihhkebeiklbl) and [Firefox](https://addons.mozilla.org/en-US/firefox/addon/memos-web-clipper/) saves pages, selections, and images to your memos as Markdown with a link to the source.
-- [Memogram](https://github.com/usememos/telegram-integration) is a Telegram bot that saves your messages and images to Memos.
-- The [API](https://usememos.com/docs/api/latest) and [MCP server](https://usememos.com/docs/integrations/mcp) connect Memos to your own scripts and AI tools.
-
-## Sponsors
-
-<p>
-  <a href="https://coderabbit.link/usememos" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/sponsors/coderabbit/white-typemark.svg" /><img src="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/sponsors/coderabbit/orange-typemark.svg" alt="CodeRabbit" height="40" align="middle" /></picture></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.testmuai.com/?utm_medium=sponsor&utm_source=memos" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/sponsors/testmuai/white.png" /><img src="https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/sponsors/testmuai/black.png" alt="TestMu AI" height="30" align="middle" /></picture></a>
-</p>
-
-Sponsor Memos through [GitHub Sponsors](https://github.com/sponsors/usememos).
-
-## Help and contributing
-
-Questions go to the [docs](https://usememos.com/docs), [Discord](https://discord.gg/tfPJa4UmAv), or [GitHub Discussions](https://github.com/usememos/memos/discussions). Bugs and ideas go to [issues](https://github.com/usememos/memos/issues/new/choose). Code changes start with the [contributing guide](https://usememos.com/docs/development/contributing).
-
-## Star History
-
-<p>
-  <a href="https://www.star-history.com/usememos/memos"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=usememos/memos&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=usememos/memos&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=usememos/memos&type=rank" /></picture></a>
-  <a href="https://www.star-history.com/usememos/memos"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=usememos/memos&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=usememos/memos&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=usememos/memos&type=trending" /></picture></a>
-</p>
-
-## License
-
-Memos is open source under the [MIT License](LICENSE).
+此仓库展示个人二次开发的源码快照。笔记、账户和基础服务来自 [Memos 上游基线](https://github.com/usememos/memos/tree/b40d8a7b573774c52b022c8d6537d6baf2129dc0)。保留上游 [MIT 许可证](LICENSE) 和版权声明。仓库中的两次提交分别对应上游基线与 Sin 扩展，可直接查看差异。

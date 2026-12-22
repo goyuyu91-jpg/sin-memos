@@ -1,4 +1,4 @@
-export const DEFAULT_FAVICON = "/favicon.svg?v=bird-blue";
+export const DEFAULT_FAVICON = "/sin-favicon.svg?v=1";
 
 // Earlier versions persisted /logo.webp when restoring the default profile.
 // Treat built-in URLs as defaults so those instances also get the themeable SVG.

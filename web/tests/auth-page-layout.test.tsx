@@ -53,12 +53,12 @@ describe("<AuthPageLayout> explore band", () => {
     expect(screen.queryByRole("link", { name: /auth\.explore-public-memos/ })).not.toBeInTheDocument();
   });
 
-  it.each([undefined, "/logo.webp"])("uses a themeable small logo for the default %s", (logoUrl) => {
+  it.each([undefined, "/logo.webp"])("uses the Sin mark for the default %s", (logoUrl) => {
     settings.customProfile = { logoUrl };
     const { container } = renderLayout();
 
-    expect(container.querySelector(".memos-mark")).toHaveAttribute("height", "32");
-    expect(screen.getByText("Memos")).toBeInTheDocument();
+    expect(container.querySelector(".sin-mark")).toHaveStyle({ height: "32px" });
+    expect(screen.getByText("Sin")).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
   });
 
@@ -67,7 +67,7 @@ describe("<AuthPageLayout> explore band", () => {
     const { container } = renderLayout();
 
     expect(container.querySelector("img")).toHaveAttribute("src", "/custom-logo.svg");
-    expect(container.querySelector(".memos-mark")).toBeNull();
+    expect(container.querySelector(".sin-mark")).toBeNull();
     expect(screen.getByText("Team Notes")).toBeInTheDocument();
   });
 });

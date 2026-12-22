@@ -18,14 +18,13 @@ describe("<MemosLogo>", () => {
     mockInstance.generalSetting = {};
   });
 
-  it.each([undefined, "", "/logo.webp", "/logo.svg"])("uses the inline logo for the built-in URL %s", (logoUrl) => {
+  it.each([undefined, "", "/logo.webp", "/logo.svg"])("uses the Sin mark for the built-in URL %s", (logoUrl) => {
     mockInstance.generalSetting = { customProfile: { logoUrl } };
     const { container } = render(<MemosLogo />);
 
     expect(container.querySelector("img")).toBeNull();
-    expect(container.querySelector("svg")).toHaveAttribute("fill", "currentColor");
-    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByText("Memos")).toBeInTheDocument();
+    expect(container.querySelector(".sin-mark")).toHaveTextContent("S");
+    expect(screen.getByText("Sin")).toBeInTheDocument();
   });
 
   it.each(["/custom-logo.png", "/custom-logo.svg", "https://example.com/logo.webp"])("preserves custom branding at %s", (logoUrl) => {
@@ -33,14 +32,14 @@ describe("<MemosLogo>", () => {
     const { container } = render(<MemosLogo />);
 
     expect(container.querySelector("img")).toHaveAttribute("src", logoUrl);
-    expect(container.querySelector(".memos-mark")).toBeNull();
+    expect(container.querySelector(".sin-mark")).toBeNull();
     expect(screen.getByText("Team Notes")).toBeInTheDocument();
   });
 
   it("names the standalone mark when the title is collapsed", () => {
     render(<MemosLogo collapsed />);
 
-    expect(screen.getByRole("img", { name: "Memos" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Sin" })).toBeInTheDocument();
   });
 
   it("names a custom standalone logo when the title is collapsed", () => {

@@ -1,0 +1,1 @@
+ALTER TABLE schedule_todo ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;
